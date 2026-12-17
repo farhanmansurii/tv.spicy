@@ -8,7 +8,6 @@ import useProviderStore from '@/store/providerStore';
 import { useEpisodeStore } from '@/store/episodeStore';
 import useTVShowStore from '@/store/recentsStore';
 import { useHaptics } from '@/hooks/use-haptics';
-import { cn } from '@/lib/utils';
 
 import { listEnabledProviders, resolveProvider } from './providers';
 import { usePlaybackProgress } from './use-playback-progress';
@@ -16,9 +15,6 @@ import { PlayerControls } from './player-controls';
 
 // A dead provider must surface as a failure instead of a black rectangle.
 const PLAYER_LOAD_TIMEOUT_MS = 15_000;
-// After this long without a load, offer an inline escape to another server
-// while the current one keeps trying.
-const SERVER_OFFER_TIMEOUT_MS = 8_000;
 
 type PlayerStatus = 'loading' | 'ready' | 'failed';
 
@@ -136,7 +132,6 @@ export default function Episode({
 	// that first message lands. Without an adapter the load event is all there is.
 	const [loadState, setLoadState] = useState<'pending' | 'loaded' | 'failed'>('pending');
 	const [playbackSeen, setPlaybackSeen] = useState(false);
-	const [showServerOffer, setShowServerOffer] = useState(false);
 	const needsPlaybackSignal = Boolean(currentProvider.progress?.origin);
 
 	const status: PlayerStatus =
@@ -155,15 +150,12 @@ export default function Episode({
 	useEffect(() => {
 		setLoadState('pending');
 		setPlaybackSeen(false);
-		setShowServerOffer(false);
 	}, [currentUrl]);
 
 	useEffect(() => {
 		if (status !== 'loading') return;
-		const offerTimer = setTimeout(() => setShowServerOffer(true), SERVER_OFFER_TIMEOUT_MS);
 		const failTimer = setTimeout(() => setLoadState('failed'), PLAYER_LOAD_TIMEOUT_MS);
 		return () => {
-			clearTimeout(offerTimer);
 			clearTimeout(failTimer);
 		};
 	}, [status, currentUrl]);
@@ -173,7 +165,6 @@ export default function Episode({
 	const handleRetry = useCallback(() => {
 		setLoadState('pending');
 		setPlaybackSeen(false);
-		setShowServerOffer(false);
 		setIframeKey((k) => k + 1);
 	}, []);
 
@@ -230,9 +221,6 @@ export default function Episode({
 	const nowPlayingCaption = seasonEpisodeLabel
 		? `Now playing · ${seasonEpisodeLabel}${nowPlayingSubject ? ` · ${nowPlayingSubject}` : ''}`
 		: `Now playing · ${type === 'movie' ? nowPlayingSubject : 'Episode'}`;
-	const loadingCaption = seasonEpisodeLabel
-		? `Loading ${seasonEpisodeLabel}`
-		: `Loading ${type === 'movie' ? nowPlayingSubject : 'episode'}`;
 	const posterUrl = currentWatchItem?.stillPath
 		? tmdbImage(currentWatchItem.stillPath, 'w780')
 		: null;
@@ -273,8 +261,6 @@ export default function Episode({
 		onPlaybackSignal: handlePlaybackSignal,
 	});
 
-	const isReady = status === 'ready';
-
 	return (
 		<div className="flex flex-col">
 			<p className="mb-2 font-mono text-caption uppercase tracking-label text-dim">
@@ -295,9 +281,8 @@ export default function Episode({
 						onLoad={handleIframeLoad}
 					/>
 
-					{/* The still sits over the embed, not under it: a provider error
-					    page would otherwise show as a white box. */}
-					{posterUrl && !posterError && (
+					{/* The still sits over a dead embed: a provider error page would otherwise show as a white box. */}
+					{status === 'failed' && posterUrl && !posterError && (
 						<img
 							src={posterUrl}
 							alt=""
@@ -305,51 +290,12 @@ export default function Episode({
 							loading="eager"
 							decoding="async"
 							onError={() => setPosterError(true)}
-							className={cn(
-								'pointer-events-none absolute inset-0 size-full object-cover transition-opacity duration-(--duration-fade) motion-reduce:transition-none',
-								isReady ? 'opacity-0' : 'opacity-100'
-							)}
+							className="pointer-events-none absolute inset-0 size-full object-cover"
 						/>
 					)}
 
-					{/* State overlay — occupies the player box so loading, failure and
-					    playback reserve identical height. Never blocks the embed, so
-					    the viewer can always press play. */}
-					<div
-						className={cn(
-							'pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-background/75 px-6 text-center transition-opacity duration-(--duration-fade) motion-reduce:transition-none',
-							isReady ? 'opacity-0' : 'opacity-100'
-						)}
-						aria-hidden={isReady ? true : undefined}
-					>
-						{status === 'loading' && (
-							<div className="flex flex-col items-center gap-4">
-								<p
-									aria-hidden="true"
-									className="font-mono text-caption uppercase tracking-label text-muted-foreground"
-								>
-									{loadingCaption}
-								</p>
-								<div
-									aria-hidden="true"
-									className="h-0.5 w-40 overflow-hidden rounded-full bg-foreground/10"
-								>
-									<div className="h-full w-1/2 animate-shimmer bg-brand motion-reduce:animate-none" />
-								</div>
-								{showServerOffer && (
-									<Button
-										type="button"
-										variant="ghost"
-										onClick={handleTryAnotherServer}
-										className="pointer-events-auto"
-									>
-										Try another server
-									</Button>
-								)}
-							</div>
-						)}
-
-						{status === 'failed' && (
+					{status === 'failed' && (
+						<div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-background/75 px-6 text-center">
 							<div
 								role="alert"
 								aria-live="assertive"
@@ -374,8 +320,8 @@ export default function Episode({
 									</Button>
 								</div>
 							</div>
-						)}
-					</div>
+						</div>
+					)}
 
 					<p className="sr-only" role="status" aria-live="polite">
 						{status === 'loading'
