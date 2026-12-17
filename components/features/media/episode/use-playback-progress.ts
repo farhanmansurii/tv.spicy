@@ -26,8 +26,6 @@ interface UsePlaybackProgressParams {
 		mediaId: string,
 		mediaType?: 'movie' | 'tv'
 	) => Promise<void>;
-	/** Fired on the first message the provider's adapter recognises as playback. */
-	onPlaybackSignal?: () => void;
 }
 
 /**
@@ -52,7 +50,6 @@ export function usePlaybackProgress({
 	currentWatchItem,
 	updatePlaybackProgress,
 	flushPlaybackProgress,
-	onPlaybackSignal,
 }: UsePlaybackProgressParams): void {
 	const debounceRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -94,8 +91,6 @@ export function usePlaybackProgress({
 			});
 			if (!parsed) return;
 
-			onPlaybackSignal?.();
-
 			if (debounceRef.current) clearTimeout(debounceRef.current);
 
 			debounceRef.current = setTimeout(
@@ -134,7 +129,6 @@ export function usePlaybackProgress({
 		numericEpisodeNumber,
 		numericMediaId,
 		numericSeasonNumber,
-		onPlaybackSignal,
 		progressOrigin,
 		provider,
 		type,

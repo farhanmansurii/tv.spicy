@@ -2,8 +2,6 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { tmdbImage } from '@/lib/tmdb-image';
 import useProviderStore from '@/store/providerStore';
 import { useEpisodeStore } from '@/store/episodeStore';
 import useTVShowStore from '@/store/recentsStore';
@@ -12,11 +10,6 @@ import { useHaptics } from '@/hooks/use-haptics';
 import { listEnabledProviders, resolveProvider } from './providers';
 import { usePlaybackProgress } from './use-playback-progress';
 import { PlayerControls } from './player-controls';
-
-// A dead provider must surface as a failure instead of a black rectangle.
-const PLAYER_LOAD_TIMEOUT_MS = 15_000;
-
-type PlayerStatus = 'loading' | 'ready' | 'failed';
 
 interface EpisodeProps {
 	episodeId: string;
@@ -126,59 +119,6 @@ export default function Episode({
 		resumeSeconds: activeResumeSeconds,
 	});
 
-	// ── Player status ─────────────────────────────────────────────────────────
-	// A cross-origin embed fires `load` for its error pages too, so an embed
-	// that reports playback through its progress adapter is only "ready" once
-	// that first message lands. Without an adapter the load event is all there is.
-	const [loadState, setLoadState] = useState<'pending' | 'loaded' | 'failed'>('pending');
-	const [playbackSeen, setPlaybackSeen] = useState(false);
-	const needsPlaybackSignal = Boolean(currentProvider.progress?.origin);
-
-	const status: PlayerStatus =
-		loadState === 'failed'
-			? 'failed'
-			: needsPlaybackSignal
-				? playbackSeen
-					? 'ready'
-					: 'loading'
-				: loadState === 'loaded'
-					? 'ready'
-					: 'loading';
-
-	const handlePlaybackSignal = useCallback(() => setPlaybackSeen(true), []);
-
-	useEffect(() => {
-		setLoadState('pending');
-		setPlaybackSeen(false);
-	}, [currentUrl]);
-
-	useEffect(() => {
-		if (status !== 'loading') return;
-		const failTimer = setTimeout(() => setLoadState('failed'), PLAYER_LOAD_TIMEOUT_MS);
-		return () => {
-			clearTimeout(failTimer);
-		};
-	}, [status, currentUrl]);
-
-	const handleIframeLoad = useCallback(() => setLoadState('loaded'), []);
-
-	const handleRetry = useCallback(() => {
-		setLoadState('pending');
-		setPlaybackSeen(false);
-		setIframeKey((k) => k + 1);
-	}, []);
-
-	const handleTryAnotherServer = useCallback(() => {
-		const list = listEnabledProviders();
-		const index = list.findIndex((p) => p.id === currentProvider.id);
-		const next = list[(index + 1) % list.length];
-		if (next && next.id !== currentProvider.id) {
-			setProvider(next.id);
-		} else {
-			handleRetry();
-		}
-	}, [currentProvider.id, setProvider, handleRetry]);
-
 	// ── Episode navigation ───────────────────────────────────────────────────
 	// The episode strip owns the list, so stepping back only rewrites the URL;
 	// the strip re-reads it and moves the highlight and the store with it.
@@ -206,7 +146,7 @@ export default function Episode({
 		getNextEp();
 	}, [getNextEp, haptic]);
 
-	// ── Captions and poster ───────────────────────────────────────────────────
+	// ── Captions ──────────────────────────────────────────────────────────────
 	const seasonEpisodeLabel =
 		type === 'tv' && numericSeasonNumber > 0 && numericEpisodeNumber > 0
 			? `S${numericSeasonNumber} E${numericEpisodeNumber}`
@@ -221,10 +161,6 @@ export default function Episode({
 	const nowPlayingCaption = seasonEpisodeLabel
 		? `Now playing · ${seasonEpisodeLabel}${nowPlayingSubject ? ` · ${nowPlayingSubject}` : ''}`
 		: `Now playing · ${type === 'movie' ? nowPlayingSubject : 'Episode'}`;
-	const posterUrl = currentWatchItem?.stillPath
-		? tmdbImage(currentWatchItem.stillPath, 'w780')
-		: null;
-	const [posterError, setPosterError] = useState(false);
 
 	// ── Document title ────────────────────────────────────────────────────────
 	useEffect(() => {
@@ -258,7 +194,6 @@ export default function Episode({
 		currentWatchItem,
 		updatePlaybackProgress,
 		flushPlaybackProgress,
-		onPlaybackSignal: handlePlaybackSignal,
 	});
 
 	return (
@@ -278,58 +213,7 @@ export default function Episode({
 						src={currentUrl}
 						title={`${currentProvider.label} player`}
 						loading="eager"
-						onLoad={handleIframeLoad}
 					/>
-
-					{/* The still sits over a dead embed: a provider error page would otherwise show as a white box. */}
-					{status === 'failed' && posterUrl && !posterError && (
-						<img
-							src={posterUrl}
-							alt=""
-							aria-hidden="true"
-							loading="eager"
-							decoding="async"
-							onError={() => setPosterError(true)}
-							className="pointer-events-none absolute inset-0 size-full object-cover"
-						/>
-					)}
-
-					{status === 'failed' && (
-						<div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-background/75 px-6 text-center">
-							<div
-								role="alert"
-								aria-live="assertive"
-								className="pointer-events-auto flex max-w-sm flex-col items-center gap-3"
-							>
-								<p className="font-mono text-caption uppercase tracking-label text-dim">
-									Source · {currentProvider.label}
-								</p>
-								<h3 className="font-display text-display-2 uppercase text-foreground">
-									The projector jammed.
-								</h3>
-								<p className="max-w-sm text-small leading-relaxed text-soft">
-									This source did not answer. Try another server, or retry{' '}
-									{currentProvider.label}.
-								</p>
-								<div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-									<Button type="button" onClick={handleTryAnotherServer}>
-										Try another server
-									</Button>
-									<Button type="button" variant="ghost" onClick={handleRetry}>
-										Retry
-									</Button>
-								</div>
-							</div>
-						</div>
-					)}
-
-					<p className="sr-only" role="status" aria-live="polite">
-						{status === 'loading'
-							? 'Loading the player.'
-							: status === 'ready'
-								? 'Player loaded.'
-								: ''}
-					</p>
 				</div>
 			</div>
 
