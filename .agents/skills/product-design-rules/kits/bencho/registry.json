@@ -1,0 +1,1376 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "bencho",
+  "homepage": "https://bencho.dev",
+  "items": [
+    {
+      "name": "bencho-tokens",
+      "type": "registry:file",
+      "title": "Bencho tokens",
+      "description": "The colours every Bencho block reads, prefixed --bencho- so they never touch your theme. Light and dark (.dark).",
+      "author": "Bencho <https://bencho.dev>",
+      "files": [
+        {
+          "path": "registry/bencho/bencho-tokens.css",
+          "type": "registry:file",
+          "target": "@components/bencho/bencho-tokens.css"
+        }
+      ]
+    },
+    {
+      "name": "huddle",
+      "type": "registry:component",
+      "title": "Huddle",
+      "description": "A voice room with two people in it. Join and your blue orb pops in while the others shuffle up, and a sound wave plays over whoever is talking.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "@outpacelabs/avatars@^0.6.0",
+        "@phosphor-icons/react@^2.1.10",
+        "framer-motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "press"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/huddle",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/huddle/Huddle.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/huddle/Huddle.tsx"
+        },
+        {
+          "path": "registry/bencho/huddle/Huddle.css",
+          "type": "registry:file",
+          "target": "@components/bencho/huddle/Huddle.css"
+        }
+      ]
+    },
+    {
+      "name": "card-swap",
+      "type": "registry:component",
+      "title": "Card swap",
+      "description": "A stack of photo cards in depth: press the front card or fling it and it goes straight to the back while the rest step forward, or switch Auto on to have it swap by itself.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "swipe"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/card-swap",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/card-swap/CardSwap.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/card-swap/CardSwap.tsx"
+        },
+        {
+          "path": "registry/bencho/card-swap/CardSwap.css",
+          "type": "registry:file",
+          "target": "@components/bencho/card-swap/CardSwap.css"
+        }
+      ]
+    },
+    {
+      "name": "asset-swap",
+      "type": "registry:component",
+      "title": "Asset swap",
+      "description": "Flip the arrow to reverse the swap; tap a coin to pick another.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "framer-motion@^13.1.1",
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "press"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/asset-swap",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/asset-swap/Swap.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/asset-swap/Swap.tsx"
+        },
+        {
+          "path": "registry/bencho/asset-swap/Swap.css",
+          "type": "registry:file",
+          "target": "@components/bencho/asset-swap/Swap.css"
+        }
+      ]
+    },
+    {
+      "name": "stacked-bars",
+      "type": "registry:component",
+      "title": "Stacked bars",
+      "description": "A month of visits as stacked bars; run along them and one day is ringed while a tooltip glides beside it, and Day / Week regrows the bars.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "framer-motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "hover"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/stacked-bars",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/stacked-bars/StackedBars.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/stacked-bars/StackedBars.tsx"
+        },
+        {
+          "path": "registry/bencho/stacked-bars/StackedBars.css",
+          "type": "registry:file",
+          "target": "@components/bencho/stacked-bars/StackedBars.css"
+        }
+      ]
+    },
+    {
+      "name": "wake-slider",
+      "type": "registry:component",
+      "title": "Wake slider",
+      "description": "A range made of thin bars with no thumb; drag fast and the bars you sweep past spring up in a wake behind the hand.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "slide"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/wake-slider",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/wake-slider/WakeSlider.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/wake-slider/WakeSlider.tsx"
+        },
+        {
+          "path": "registry/bencho/wake-slider/WakeSlider.css",
+          "type": "registry:file",
+          "target": "@components/bencho/wake-slider/WakeSlider.css"
+        }
+      ]
+    },
+    {
+      "name": "ascii-wake",
+      "type": "registry:component",
+      "title": "ASCII wake",
+      "description": "A cube drawn in ink dots: the pointer drags a wake of characters through it that thicken under the hand and cool back to dots behind it, and a press sends a ring out.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "hover"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/ascii-wake",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/ascii-wake/AsciiWake.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/ascii-wake/AsciiWake.tsx"
+        },
+        {
+          "path": "registry/bencho/ascii-wake/AsciiWake.css",
+          "type": "registry:file",
+          "target": "@components/bencho/ascii-wake/AsciiWake.css"
+        }
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:component",
+      "title": "Context meter",
+      "description": "A context window as one stacked bar, or a field of dots. Point at a kind to light it; Compact squeezes the chat down with a sound to match.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "framer-motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "hover"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/context-meter",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/context-meter/ContextMeter.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/context-meter/ContextMeter.tsx"
+        },
+        {
+          "path": "registry/bencho/context-meter/ContextMeter.css",
+          "type": "registry:file",
+          "target": "@components/bencho/context-meter/ContextMeter.css"
+        }
+      ]
+    },
+    {
+      "name": "slingshot",
+      "type": "registry:component",
+      "title": "Slingshot",
+      "description": "Pull the ball back and the band stretches, clicks and trembles at its limit; let go and it flies, bounces off the walls and comes home.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "drag"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/slingshot",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/slingshot/Slingshot.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/slingshot/Slingshot.tsx"
+        },
+        {
+          "path": "registry/bencho/slingshot/Slingshot.css",
+          "type": "registry:file",
+          "target": "@components/bencho/slingshot/Slingshot.css"
+        }
+      ]
+    },
+    {
+      "name": "rolling-counter",
+      "type": "registry:component",
+      "title": "Rolling counter",
+      "description": "A number between a minus and a plus whose digits roll like an odometer, carrying column by column: tap, hold to speed up, or drag the number and fling it.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "drag"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/rolling-counter",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/rolling-counter/Counter.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/rolling-counter/Counter.tsx"
+        },
+        {
+          "path": "registry/bencho/rolling-counter/Counter.css",
+          "type": "registry:file",
+          "target": "@components/bencho/rolling-counter/Counter.css"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:component",
+      "title": "Toast stack",
+      "description": "Three toasts stacked at the edge, the two behind peeking out above the front one; point at them and they spring apart into a list.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "framer-motion@^13.1.1",
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "hover"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/toast-stack",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/toast-stack/ToastStack.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/toast-stack/ToastStack.tsx"
+        },
+        {
+          "path": "registry/bencho/toast-stack/ToastStack.css",
+          "type": "registry:file",
+          "target": "@components/bencho/toast-stack/ToastStack.css"
+        }
+      ]
+    },
+    {
+      "name": "folding-bill",
+      "type": "registry:component",
+      "title": "Folding bill",
+      "description": "A bill you can grab, drag and fold; plain or with the dollar print.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "three@^0.169.0"
+      ],
+      "devDependencies": [
+        "@types/three@^0.169.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "drag"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/folding-bill",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/folding-bill/FoldingBill.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/folding-bill/FoldingBill.tsx"
+        },
+        {
+          "path": "registry/bencho/folding-bill/FoldingBill.css",
+          "type": "registry:file",
+          "target": "@components/bencho/folding-bill/FoldingBill.css"
+        }
+      ]
+    },
+    {
+      "name": "emoji-reactions",
+      "type": "registry:component",
+      "title": "Emoji reactions",
+      "description": "Press the button and the message turns into a pill of emoji; pick one and it flies down to its reaction chip as the count rolls up.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "framer-motion@^13.1.1",
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "hover"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/emoji-reactions",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/emoji-reactions/Reactions.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/emoji-reactions/Reactions.tsx"
+        },
+        {
+          "path": "registry/bencho/emoji-reactions/Reactions.css",
+          "type": "registry:file",
+          "target": "@components/bencho/emoji-reactions/Reactions.css"
+        }
+      ]
+    },
+    {
+      "name": "heat-word",
+      "type": "registry:component",
+      "title": "Heat map",
+      "description": "Dots that melt into a heat map under your cursor; press for the next shape.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "hover"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/heat-word",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/heat-word/HeatWord.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/heat-word/HeatWord.tsx"
+        },
+        {
+          "path": "registry/bencho/heat-word/HeatWord.css",
+          "type": "registry:file",
+          "target": "@components/bencho/heat-word/HeatWord.css"
+        }
+      ]
+    },
+    {
+      "name": "image-compare",
+      "type": "registry:component",
+      "title": "Image compare",
+      "description": "Drag the line to compare two pictures; flick it and it glides to the edge.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "drag"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/image-compare",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/image-compare/Compare.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/image-compare/Compare.tsx"
+        },
+        {
+          "path": "registry/bencho/image-compare/Compare.css",
+          "type": "registry:file",
+          "target": "@components/bencho/image-compare/Compare.css"
+        }
+      ]
+    },
+    {
+      "name": "like",
+      "type": "registry:component",
+      "title": "Like",
+      "description": "Press the heart and it pops with a burst while the count rolls up a digit.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "framer-motion@^13.1.1",
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "press"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/like",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/like/Like.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/like/Like.tsx"
+        },
+        {
+          "path": "registry/bencho/like/Like.css",
+          "type": "registry:file",
+          "target": "@components/bencho/like/Like.css"
+        }
+      ]
+    },
+    {
+      "name": "signature",
+      "type": "registry:component",
+      "title": "Signature pad",
+      "description": "Sign it; the ink thins with speed, and Clear rewinds it stroke by stroke.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "drag"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/signature",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/signature/Signature.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/signature/Signature.tsx"
+        },
+        {
+          "path": "registry/bencho/signature/Signature.css",
+          "type": "registry:file",
+          "target": "@components/bencho/signature/Signature.css"
+        }
+      ]
+    },
+    {
+      "name": "voice-note",
+      "type": "registry:component",
+      "title": "Voice note",
+      "description": "Hold to record a waveform, slide left to bin it, let go to play it back.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "press"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/voice-note",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/voice-note/VoiceNote.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/voice-note/VoiceNote.tsx"
+        },
+        {
+          "path": "registry/bencho/voice-note/VoiceNote.css",
+          "type": "registry:file",
+          "target": "@components/bencho/voice-note/VoiceNote.css"
+        }
+      ]
+    },
+    {
+      "name": "eye-tracker",
+      "type": "registry:component",
+      "title": "Eye tracker",
+      "description": "Two eyes on a soft cube that turn to follow your cursor around the block.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "hover"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/eye-tracker",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/eye-tracker/Watcher.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/eye-tracker/Watcher.tsx"
+        },
+        {
+          "path": "registry/bencho/eye-tracker/Watcher.css",
+          "type": "registry:file",
+          "target": "@components/bencho/eye-tracker/Watcher.css"
+        }
+      ]
+    },
+    {
+      "name": "time-scrubber",
+      "type": "registry:component",
+      "title": "Time scrubber",
+      "description": "Drag the ruler to set a time; fling it and it coasts to the nearest step.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "slide"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/time-scrubber",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/time-scrubber/Scrub.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/time-scrubber/Scrub.tsx"
+        },
+        {
+          "path": "registry/bencho/time-scrubber/Scrub.css",
+          "type": "registry:file",
+          "target": "@components/bencho/time-scrubber/Scrub.css"
+        }
+      ]
+    },
+    {
+      "name": "particles",
+      "type": "registry:component",
+      "title": "Particles",
+      "description": "Dots scatter from your pointer and spring home; press for a shockwave.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "hover"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/particles",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/particles/Particles.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/particles/Particles.tsx"
+        },
+        {
+          "path": "registry/bencho/particles/Particles.css",
+          "type": "registry:file",
+          "target": "@components/bencho/particles/Particles.css"
+        }
+      ]
+    },
+    {
+      "name": "label-input",
+      "type": "registry:component",
+      "title": "Label input",
+      "description": "A field whose label lifts into the top edge as you focus it.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "type"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/label-input",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/label-input/LabelInput.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/label-input/LabelInput.tsx"
+        },
+        {
+          "path": "registry/bencho/label-input/LabelInput.css",
+          "type": "registry:file",
+          "target": "@components/bencho/label-input/LabelInput.css"
+        }
+      ]
+    },
+    {
+      "name": "one-time-code",
+      "type": "registry:component",
+      "title": "One-time code",
+      "description": "Six boxes that are one field: paste, autofill and backspace all just work.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "type"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/one-time-code",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/one-time-code/Otp.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/one-time-code/Otp.tsx"
+        },
+        {
+          "path": "registry/bencho/one-time-code/Otp.css",
+          "type": "registry:file",
+          "target": "@components/bencho/one-time-code/Otp.css"
+        }
+      ]
+    },
+    {
+      "name": "generate",
+      "type": "registry:component",
+      "title": "Generate",
+      "description": "Press Generate and an image resolves under glass, broad shapes first.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "press"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/generate",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/generate/Generate.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/generate/Generate.tsx"
+        },
+        {
+          "path": "registry/bencho/generate/Generate.css",
+          "type": "registry:file",
+          "target": "@components/bencho/generate/Generate.css"
+        }
+      ]
+    },
+    {
+      "name": "step-player",
+      "type": "registry:component",
+      "title": "Step player",
+      "description": "Press play and each step fills as a bar, then eases on to the next dot.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "press"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/step-player",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/step-player/StepPlayer.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/step-player/StepPlayer.tsx"
+        },
+        {
+          "path": "registry/bencho/step-player/StepPlayer.css",
+          "type": "registry:file",
+          "target": "@components/bencho/step-player/StepPlayer.css"
+        }
+      ]
+    },
+    {
+      "name": "todo-tower",
+      "type": "registry:component",
+      "title": "Todo tower",
+      "description": "A to-do list stacked like bricks; take one out and the rest come down.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "press"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/todo-tower",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/todo-tower/Tower.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/todo-tower/Tower.tsx"
+        },
+        {
+          "path": "registry/bencho/todo-tower/Tower.css",
+          "type": "registry:file",
+          "target": "@components/bencho/todo-tower/Tower.css"
+        }
+      ]
+    },
+    {
+      "name": "image-accordion",
+      "type": "registry:component",
+      "title": "Image accordion",
+      "description": "Hover a photo and it opens while its neighbours give way around it.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "hover"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/image-accordion",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/image-accordion/Accordion.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/image-accordion/Accordion.tsx"
+        },
+        {
+          "path": "registry/bencho/image-accordion/Accordion.css",
+          "type": "registry:file",
+          "target": "@components/bencho/image-accordion/Accordion.css"
+        }
+      ]
+    },
+    {
+      "name": "glass-bubble",
+      "type": "registry:component",
+      "title": "Glass bubble",
+      "description": "Drag a ball of glass over a photo and watch it bend the picture beneath.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "drag"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/glass-bubble",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/glass-bubble/LiquidGlass.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/glass-bubble/LiquidGlass.tsx"
+        },
+        {
+          "path": "registry/bencho/glass-bubble/LiquidGlass.css",
+          "type": "registry:file",
+          "target": "@components/bencho/glass-bubble/LiquidGlass.css"
+        }
+      ]
+    },
+    {
+      "name": "action-node",
+      "type": "registry:component",
+      "title": "Action node",
+      "description": "An automation step card with its controls folded into the corner.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "hover"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/action-node",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/action-node/ActionNode.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/action-node/ActionNode.tsx"
+        },
+        {
+          "path": "registry/bencho/action-node/ActionNode.css",
+          "type": "registry:file",
+          "target": "@components/bencho/action-node/ActionNode.css"
+        }
+      ]
+    },
+    {
+      "name": "magnet-select",
+      "type": "registry:component",
+      "title": "Magnetic select",
+      "description": "Press an option and it swells as the rest are pushed out of its way.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "framer-motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "select"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/magnet-select",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/magnet-select/MagneticSelect.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/magnet-select/MagneticSelect.tsx"
+        },
+        {
+          "path": "registry/bencho/magnet-select/MagneticSelect.css",
+          "type": "registry:file",
+          "target": "@components/bencho/magnet-select/MagneticSelect.css"
+        }
+      ]
+    },
+    {
+      "name": "slide-confirm",
+      "type": "registry:component",
+      "title": "Slide to confirm",
+      "description": "Push the handle across; past the mark it takes over and finishes itself.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "framer-motion@^13.1.1",
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "drag"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/slide-confirm",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/slide-confirm/SlideConfirm.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/slide-confirm/SlideConfirm.tsx"
+        },
+        {
+          "path": "registry/bencho/slide-confirm/SlideConfirm.css",
+          "type": "registry:file",
+          "target": "@components/bencho/slide-confirm/SlideConfirm.css"
+        }
+      ]
+    },
+    {
+      "name": "picker",
+      "type": "registry:component",
+      "title": "Assignees",
+      "description": "Assign people from a list and their faces stack up in the pill.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "framer-motion@^13.1.1",
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "select"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/picker",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/picker/Picker.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/picker/Picker.tsx"
+        },
+        {
+          "path": "registry/bencho/picker/Picker.css",
+          "type": "registry:file",
+          "target": "@components/bencho/picker/Picker.css"
+        }
+      ]
+    },
+    {
+      "name": "checklist",
+      "type": "registry:component",
+      "title": "Checklist",
+      "description": "Tick a task and the box fills, the tick draws in and the words strike out.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "framer-motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "press"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/checklist",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/checklist/Checklist.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/checklist/Checklist.tsx"
+        },
+        {
+          "path": "registry/bencho/checklist/Checklist.css",
+          "type": "registry:file",
+          "target": "@components/bencho/checklist/Checklist.css"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:component",
+      "title": "Carousel",
+      "description": "Cards on a turntable that drift, lean under your pointer and swipe round.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "swipe"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/carousel",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/carousel/Carousel.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/carousel/Carousel.tsx"
+        },
+        {
+          "path": "registry/bencho/carousel/Carousel.css",
+          "type": "registry:file",
+          "target": "@components/bencho/carousel/Carousel.css"
+        }
+      ]
+    },
+    {
+      "name": "palette",
+      "type": "registry:component",
+      "title": "Palette",
+      "description": "A set of colours that go together; press for a new palette.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "press"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/palette",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/palette/Palette.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/palette/Palette.tsx"
+        },
+        {
+          "path": "registry/bencho/palette/Palette.css",
+          "type": "registry:file",
+          "target": "@components/bencho/palette/Palette.css"
+        }
+      ]
+    },
+    {
+      "name": "liq-toggle",
+      "type": "registry:component",
+      "title": "Liquid toggle",
+      "description": "A switch whose droplet stretches as it slides across the track.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "framer-motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "press"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/liq-toggle",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/liq-toggle/Toggle.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/liq-toggle/Toggle.tsx"
+        },
+        {
+          "path": "registry/bencho/liq-toggle/Toggle.css",
+          "type": "registry:file",
+          "target": "@components/bencho/liq-toggle/Toggle.css"
+        }
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:component",
+      "title": "Magnifying dock",
+      "description": "A dock whose icons swell toward your cursor, the nearest growing most.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "hover"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/dock",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/dock/GlassDock.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/dock/GlassDock.tsx"
+        },
+        {
+          "path": "registry/bencho/dock/GlassDock.css",
+          "type": "registry:file",
+          "target": "@components/bencho/dock/GlassDock.css"
+        }
+      ]
+    },
+    {
+      "name": "sound",
+      "type": "registry:component",
+      "title": "Now playing",
+      "description": "A now-playing bar that opens into a full player and folds back as one.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "press"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/sound",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/sound/Sound.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/sound/Sound.tsx"
+        },
+        {
+          "path": "registry/bencho/sound/Sound.css",
+          "type": "registry:file",
+          "target": "@components/bencho/sound/Sound.css"
+        }
+      ]
+    },
+    {
+      "name": "pull",
+      "type": "registry:component",
+      "title": "Pull to refresh",
+      "description": "Pull the card down and it stretches; let go past the line to refresh.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "drag"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/pull",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/pull/Balance.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/pull/Balance.tsx"
+        },
+        {
+          "path": "registry/bencho/pull/Balance.css",
+          "type": "registry:file",
+          "target": "@components/bencho/pull/Balance.css"
+        }
+      ]
+    },
+    {
+      "name": "aspect",
+      "type": "registry:component",
+      "title": "Aspect ratio",
+      "description": "Switch the crop between 4:3, 1:1 and 3:4, keeping the same area each time.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "select"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/aspect",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/aspect/Aspect.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/aspect/Aspect.tsx"
+        },
+        {
+          "path": "registry/bencho/aspect/Aspect.css",
+          "type": "registry:file",
+          "target": "@components/bencho/aspect/Aspect.css"
+        }
+      ]
+    },
+    {
+      "name": "tilt",
+      "type": "registry:component",
+      "title": "Tilt card",
+      "description": "A photo card that sinks under your pointer instead of rising to meet it.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "hover"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/tilt",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/tilt/Tilt.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/tilt/Tilt.tsx"
+        },
+        {
+          "path": "registry/bencho/tilt/Tilt.css",
+          "type": "registry:file",
+          "target": "@components/bencho/tilt/Tilt.css"
+        }
+      ]
+    },
+    {
+      "name": "drag-ball",
+      "type": "registry:component",
+      "title": "Dragging ball",
+      "description": "A ball you grab: it swells under the pointer and squeezes as you hold it.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "framer-motion@^13.1.1",
+        "liquid-gooey@^0.2.1"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "drag"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/drag-ball",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/drag-ball/Ball.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/drag-ball/Ball.tsx"
+        },
+        {
+          "path": "registry/bencho/drag-ball/Ball.css",
+          "type": "registry:file",
+          "target": "@components/bencho/drag-ball/Ball.css"
+        }
+      ]
+    },
+    {
+      "name": "seek",
+      "type": "registry:component",
+      "title": "Search",
+      "description": "Press the search icon and it opens into the field as one object.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "press"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/seek",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/seek/Seek.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/seek/Seek.tsx"
+        },
+        {
+          "path": "registry/bencho/seek/Seek.css",
+          "type": "registry:file",
+          "target": "@components/bencho/seek/Seek.css"
+        }
+      ]
+    },
+    {
+      "name": "liq-create",
+      "type": "registry:component",
+      "title": "Create menu",
+      "description": "Press the pill and it spreads into the create menu it was all along.",
+      "author": "Bencho <https://bencho.dev>",
+      "dependencies": [
+        "framer-motion@^13.1.1",
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://bencho.dev/r/bencho-tokens.json"
+      ],
+      "categories": [
+        "press"
+      ],
+      "meta": {
+        "live": "https://bencho.dev/blocks/liq-create",
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/bencho/liq-create/Create.tsx",
+          "type": "registry:component",
+          "target": "@components/bencho/liq-create/Create.tsx"
+        },
+        {
+          "path": "registry/bencho/liq-create/Create.css",
+          "type": "registry:file",
+          "target": "@components/bencho/liq-create/Create.css"
+        }
+      ]
+    }
+  ]
+}

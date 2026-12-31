@@ -39,7 +39,9 @@ next-env.d.ts
 
 # AI agent working files
 .claude/
-.agents/
+.agents/*
+!.agents/skills/
+!.agents/skills/**
 .cursor/
 .opencode/
 opencode.json

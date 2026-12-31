@@ -1,0 +1,85 @@
+{
+  "skills": {
+    "baseline-ui": {
+      "commit": "301548b627b2415413756e85203f1cd1d47b77b4",
+      "computedHash": "a7336b9eab7479fb012abc59030fcd9736a31fc6c7cffc0dd9f90b36e34861aa",
+      "installMode": "copy",
+      "skillPath": "skills/baseline-ui/SKILL.md",
+      "source": "ibelick/skills",
+      "sourceType": "github"
+    },
+    "better-motion": {
+      "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6",
+      "computedHash": "0054b4a6ba14cf7b8827d1e8fb8330e9627621e1e4990b70c3e132dd70bbde75",
+      "installMode": "copy",
+      "skillPath": "skills/better-motion/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "better-ui": {
+      "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6",
+      "computedHash": "29a8d6b6a3a50c28caa0caabbf94cbd1b542566a275567a219cdd29d1e36a818",
+      "installMode": "copy",
+      "skillPath": "skills/better-ui/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "emil-design-eng": {
+      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "computedHash": "cfc88d582afa9fc5bce16699a4f7c1cee1728e278cd433e6852f8164650e57ba",
+      "installMode": "copy",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "fixing-motion-performance": {
+      "commit": "301548b627b2415413756e85203f1cd1d47b77b4",
+      "computedHash": "f9d9c68f117fdf33701fc8b103bfefda48903aa68bef70e157ae8f455c954daa",
+      "installMode": "copy",
+      "skillPath": "skills/fixing-motion-performance/SKILL.md",
+      "source": "ibelick/skills",
+      "sourceType": "github"
+    },
+    "make-interfaces-feel-better": {
+      "commit": "120bddc4ccd092115d1d1db3df43f89b5b274f2c",
+      "computedHash": "59fae6e68350a61031048ec68eb503e790a9ebf39fb5ac9508092b75e22c94f6",
+      "installMode": "copy",
+      "skillPath": "skills/make-interfaces-feel-better/SKILL.md",
+      "source": "jakubkrehel/make-interfaces-feel-better",
+      "sourceType": "github"
+    },
+    "product-design-rules": {
+      "commit": "74a31d95849dc0e95447745e816645d1f8043801",
+      "computedHash": "20423eb70424c30458462600976209e5ff06be237ff7b44981ed78ca45866c0d",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "smmd999/product-design-rules",
+      "sourceType": "github"
+    },
+    "site-design": {
+      "commit": "e2b80f4bf96958833c4675c522ef576711c2a26b",
+      "computedHash": "9114991c17bc80edfaefce08e8bade56d98c60c12d7e74d545808f94362d3361",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "smmd999/site-design",
+      "sourceType": "github"
+    },
+    "ui-closeups": {
+      "commit": "dae49919ff8e46d9a90a0d50f17c3bd0215df01a",
+      "computedHash": "c1f73ec4a4d9543bb6d6f4a0926b55615d79f6faa0235190a7af22a924b62474",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "smmd999/ui-closeups",
+      "sourceType": "github"
+    },
+    "ui-motion": {
+      "commit": "1de56d8e1043a15c57cb27aa02edb6aca4a589a5",
+      "computedHash": "ec43129db1ab773c8eefdfa88e2d5d13acd5348a1f83cd1ec83ca5b584cf17a2",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "smmd999/ui-motion",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

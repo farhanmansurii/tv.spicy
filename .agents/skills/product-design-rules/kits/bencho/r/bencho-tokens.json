@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bencho-tokens",
+  "type": "registry:file",
+  "title": "Bencho tokens",
+  "description": "The colours every Bencho block reads, prefixed --bencho- so they never touch your theme. Light and dark (.dark).",
+  "author": "Bencho <https://bencho.dev>",
+  "files": [
+    {
+      "path": "registry/bencho/bencho-tokens.css",
+      "type": "registry:file",
+      "target": "@components/bencho/bencho-tokens.css",
+      "content": "/* ── Bencho tokens ─────────────────────────────────────────\n   The colours the Bencho blocks read, at the values bencho.dev draws\n   them with, under a --bencho- prefix so they never collide with your\n   own theme. Light by default; dark under .dark or [data-theme=\"dark\"]\n   on any ancestor. Point them at your own colours if you like: a block\n   only ever reads the names. https://bencho.dev */\n:root {\n  --bencho-font-ui: \"Inter\", \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n  --bencho-bg: #ffffff;\n  --bencho-board: #ffffff;\n  --bencho-card: #f7f7f6;\n  --bencho-surface: #f7f7f6;\n  --bencho-surface-2: #f1f1f0;\n  --bencho-surface-3: #ecebe7;\n  --bencho-ink: #17181a;\n  --bencho-ink-rgb: 23, 24, 26;\n  --bencho-ink-2: #3c3b37;\n  --bencho-ink-3: #5c5b56;\n  --bencho-ink-4: #6f6e68;\n  --bencho-ink-5: #85847e;\n  --bencho-on-ink: #ffffff;\n  --bencho-on-ink-rgb: 255, 255, 255;\n  --bencho-slab: #17181a;\n  --bencho-on-slab: #ffffff;\n  --bencho-slab-dark: #0e0f11;\n  --bencho-fill-slab: #ffffff;\n  --bencho-fill-on: #17181a;\n  --bencho-fill-on-rgb: 23, 24, 26;\n  --bencho-pane: var(--bencho-fill-slab);\n  --bencho-pane-edge: rgba(23, 24, 26, 0.08);\n  --bencho-pane-thumb: rgba(23, 24, 26, 0.07);\n  --bencho-inlay: rgba(255, 255, 255, 0.55);\n  --bencho-inlay-hi: rgba(23, 24, 26, 0.09);\n  --bencho-elev-rgb: 255, 255, 255;\n  --bencho-glass-rgb: 255, 255, 255;\n  --bencho-shadow-rgb: 23, 24, 26;\n  --bencho-wash: 0.06;\n  --bencho-pick: #0d99ff;\n  --bencho-signal: #2231dd;\n  --bencho-focus: #2231dd;\n  --bencho-ok: #15803d;\n  --bencho-ember: #b8431c;\n}\n\n.dark,\n[data-theme=\"dark\"] {\n  --bencho-bg: #000000;\n  --bencho-board: #1a1a1a;\n  --bencho-card: #0a0a0a;\n  --bencho-surface: #0f0f0f;\n  --bencho-surface-2: #181818;\n  --bencho-surface-3: #202020;\n  --bencho-ink: #ffffff;\n  --bencho-ink-rgb: 255, 255, 255;\n  --bencho-ink-2: #b4b4b4;\n  --bencho-ink-3: #9a9a9a;\n  --bencho-ink-4: #828282;\n  --bencho-ink-5: #6b6b6b;\n  --bencho-on-ink: #000000;\n  --bencho-on-ink-rgb: 0, 0, 0;\n  --bencho-slab: #1a1a1a;\n  --bencho-on-slab: #ffffff;\n  --bencho-slab-dark: #262626;\n  --bencho-fill-slab: #262626;\n  --bencho-fill-on: #ffffff;\n  --bencho-fill-on-rgb: 255, 255, 255;\n  --bencho-pane-edge: rgba(255, 255, 255, 0.08);\n  --bencho-pane-thumb: rgba(255, 255, 255, 0.07);\n  --bencho-inlay: rgba(255, 255, 255, 0.1);\n  --bencho-inlay-hi: rgba(255, 255, 255, 0.09);\n  --bencho-elev-rgb: 32, 32, 32;\n  --bencho-shadow-rgb: 0, 0, 0;\n  --bencho-wash: 0.09;\n  --bencho-pick: #3aa9ff;\n  --bencho-ok: #34d17a;\n}\n"
+    }
+  ]
+}

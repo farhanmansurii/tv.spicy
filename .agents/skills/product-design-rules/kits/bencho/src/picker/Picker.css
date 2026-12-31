@@ -1,0 +1,232 @@
+/* Inter, not the mono class it carried. A handle is a name,
+   not a code — nothing here needs a fixed advance. */
+/* 11.5, which is .pik-role's. The names in these two lists
+   were matched at 13 already; the second lines were a pixel
+   apart, and one point of difference between two lists of
+   people reads as one of them being set slightly wrong rather
+   than as a distinction anybody meant. */
+/* and the same INK as .pik-role, by the same route: the fill's
+   own on-colour at 45%, falling back to the page's when no
+   fill is set. --bencho-ink-5 is a fixed grey off the light ramp, so
+   under a dark Fill — which this block takes — the handle
+   stayed a mid grey on a near-black row while the name above
+   it inverted properly. An alpha of the row's own ink cannot
+   come apart from it. */
+.rst-at {
+  font-size: 11px;
+  letter-spacing: 0em;
+  color: color-mix(in srgb, var(--bencho-fill-on, #17181a) 52%, var(--bencho-fill-slab, #ffffff));}
+
+/* ══ People picker ══════════════════════════════════════════
+   A pill that fills with faces, and the list it fills from.
+   See Picker.tsx — in particular why the rail's width is an
+   inline number rather than anything measured. */
+.pik {
+  position: relative;
+  box-sizing: border-box;
+  font-family: var(--bencho-font-ui);
+  color: var(--bencho-fill-on, var(--bencho-ink));}
+
+.pik-pill {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  /* tighter on the left, because a face is a filled circle and
+     a word is not: 16 of air beside "Add people" is the same
+     amount of air as 8 beside a picture */
+  padding: 0 12px 0 8px;
+  border: 0;
+  background: var(--bencho-fill-slab, var(--bencho-card));
+  /* ── NO SHADOW, AND NO HAIRLINE EITHER ────────────────────
+     Both are gone. The ring came back only when Stroke asks
+     for it — it carried a permanent one, which made that
+     switch a control reporting a state it was not producing,
+     the fault the tilt card and the wheel both had.
+
+     The drop shadow went with it. Nothing here needs lifting:
+     the pill and the card are the fill's own slab and they sit
+     on the block's grey ground, which separates them on its
+     own. A shadow under a shape that already reads is the
+     component insisting it is floating. */
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: -0.01em;}
+
+[data-stroke="on"] .pik-pill { box-shadow: 0 0 0 1px var(--bencho-pane-edge); }
+
+.pik-pill:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(var(--bencho-fill-on-rgb, var(--bencho-ink-rgb)), 0.45);}
+
+/* ── the rail the faces sit in ──────────────────────────────
+   Its width is the whole animation. The faces are absolute
+   inside it, so none of them moves when another arrives — the
+   rail simply has more room, and the pill is sized by it.
+   Nothing here measures anything. */
+.pik-rail {
+  position: relative;
+  flex: none;
+  height: 28px;
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);}
+
+.pik-face {
+  position: absolute;
+  /* both corners pinned: the face is placed by its transform,
+     in the row and in the quad alike, so `left` is an origin
+     rather than a position */
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  overflow: hidden;
+  /* the ring is the CARD's colour, not white: it is the gap
+     between two overlapping faces, so it has to be whatever is
+     behind them or the stack grows a halo in dark mode */
+  box-shadow: 0 0 0 2px var(--bencho-fill-slab, var(--bencho-card));}
+
+.pik-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.pik-face .pik-orb { width: 100%; height: 100%; display: block; }
+
+/* with no faces the rail collapses to nothing but the pill's gap
+   still sits in front of the word; pull it back so the text is
+   inset 12 from the edge, matching the pill's own right padding */
+.pik-say { margin-left: -6px; color: var(--bencho-fill-on, var(--bencho-ink)); }
+
+/* ── the chevron IS the hover state ─────────────────────────
+   With the shadow gone the pill had nothing left to answer the
+   cursor with, and a fill appearing behind it would be a second
+   shape arriving on a control whose whole subject is shapes —
+   the palette's refresh button makes the same call. The glyph
+   goes to a stronger ink instead: same thing said, nothing new
+   on screen. */
+.pik-chev {
+  flex: none;
+  margin-left: -2px;
+  color: color-mix(in srgb, var(--bencho-fill-on, #17181a) 32%, var(--bencho-fill-slab, #ffffff));
+  transition: rotate 220ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease;}
+
+.pik-pill:hover .pik-chev { color: color-mix(in srgb, var(--bencho-fill-on, #17181a) 72%, var(--bencho-fill-slab, #ffffff)); }
+
+.pik-pill[aria-expanded="true"] .pik-chev { rotate: 180deg; }
+
+/* ── the list ───────────────────────────────────────────────
+   Absolute, so opening it moves nothing. The block reserves
+   the room for it either way — see the note in Picker.tsx. */
+.pik-card {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 8px;
+  background: var(--bencho-fill-slab, var(--bencho-card));
+  /* ── it unfolds from the PILL'S corner ────────────────────
+     Top left, not the middle: the pill starts at this same
+     left edge, so the card opens down and out from under it
+     rather than growing symmetrically out of its own centre,
+     which is what a box appearing does. */
+  transform-origin: 0 0;}
+
+[data-stroke="on"] .pik-card { box-shadow: 0 0 0 1px var(--bencho-pane-edge); }
+
+.pik-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 48px;
+  padding: 0 8px;
+  border: 0;
+  /* the card's corner less its 6px padding — set in Picker.tsx
+     so it tracks the Corner knob; 16 is the value at the
+     default 22 */
+  border-radius: var(--pik-row-r, 14px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 160ms ease;}
+
+.pik-row:hover { background: color-mix(in srgb, var(--bencho-fill-on, #17181a) 6%, transparent); }
+
+.pik-row:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--bencho-fill-on, #17181a) 6%, transparent);}
+
+.pik-av {
+  flex: none;
+  width: 32px; height: 32px;
+  border-radius: 999px;
+  object-fit: cover;
+  display: block;}
+
+.pik-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+
+/* ── the same type as the other two lists ────────────────
+   It was 13.5 at 500 with a touch of negative tracking, which
+   is a LABEL's setting — right for a word that names a control
+   and wrong for a row of people. The selection list and the
+   reorder list both set their names at the regular weight, and
+   they are the same object: a face, a name, a thing to press.
+   Three lists on one bench reading as three different type
+   systems is the fault; matching `.rst-name` is the fix. */
+.pik-name {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0em;}
+
+.pik-role {
+  font-size: 11px;
+  color: color-mix(in srgb, var(--bencho-fill-on, #17181a) 52%, var(--bencho-fill-slab, #ffffff));
+  letter-spacing: 0em;}
+
+/* ── the mark ───────────────────────────────────────────────
+   Drawn at rest as an empty ring and filled when it is on, so
+   the row always shows that it CAN be chosen. A control that
+   only appears once used is one you have to guess at first. */
+.pik-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px; height: 18px;
+  /* ── a rounded square, not a disc ────────────────────────
+     One radius for both states, because it is one box: the
+     empty mark and the ticked one are the same square with the
+     fill switched, so the shape cannot disagree with itself
+     between rows. The radius is 0.3 of the side — round enough
+     to belong to the pill and the card above it, square enough
+     that a row of four reads as a column of checkboxes rather
+     than as a second set of avatars beside the real ones.
+
+     18, down from 20. The mark answers the row; it is not the
+     subject of it, and at 20 against a 28px face it was close
+     enough in size to read as the second circle in a pair. Two
+     pixels is enough to put it back behind the name. */
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1.5px rgba(var(--bencho-fill-on-rgb, var(--bencho-ink-rgb)), 0.22);
+  transition: background 160ms ease, box-shadow 160ms ease;}
+
+.pik-row[data-on] .pik-mark {
+  background: var(--bencho-fill-on, var(--bencho-ink));
+  box-shadow: inset 0 0 0 1.5px var(--bencho-fill-on, var(--bencho-ink));}
+
+.pik-tick {
+  display: grid;
+  place-items: center;
+  color: var(--bencho-fill-slab, var(--bencho-card));}
+
+@media (prefers-reduced-motion: reduce) {
+  .pik-rail, .pik-chev { transition-duration: 160ms; }
+}
