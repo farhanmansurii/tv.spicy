@@ -61,7 +61,7 @@ export function Header({ className }: HeaderProps) {
 	return (
 		<header
 			className={cn(
-				'fixed top-0 left-0 right-0 z-50 w-full',
+				'fixed top-0 left-0 right-0 z-50 w-full pt-safe-top',
 				isPlayerSticky && 'absolute',
 				className
 			)}
@@ -80,11 +80,11 @@ export function Header({ className }: HeaderProps) {
 				className={cn(
 					'absolute inset-0 transition-opacity duration-250 ease-out',
 					scrolled
-						? 'bg-background/78 opacity-100 backdrop-blur-xl backdrop-saturate-150'
+						? 'bg-background/92 opacity-100 md:bg-background/78 md:backdrop-blur-md md:backdrop-saturate-150'
 						: 'pointer-events-none bg-transparent opacity-0'
 				)}
 			/>
-			<div className="relative mx-auto flex h-16 w-full items-center justify-between px-gutter">
+			<div className="relative mx-auto flex h-(--header-bar-height) w-full items-center justify-between px-gutter">
 				<div className="flex items-center gap-1 sm:gap-2">
 					{!isHome && (
 						<button

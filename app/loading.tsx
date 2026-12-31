@@ -8,7 +8,7 @@ export default function Loading() {
 		<div className="min-h-screen bg-background text-foreground pb-20">
 			{/* Skeleton shares the hero height token and mirrors the home hero's
 			    header offset, so the hero swap reserves identical space. */}
-			<div className="-mt-16 lg:mt-0">
+			<div className="-mt-(--header-height) lg:mt-0">
 				<div className={`${EDITORIAL_HERO_HEIGHT_CLASS} relative bg-white/[0.03] animate-pulse`}>
 					<div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
 				</div>
