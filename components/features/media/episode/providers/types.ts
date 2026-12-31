@@ -9,6 +9,9 @@ import type { ProgressAdapterId } from './progress/types';
 
 export type ProviderStatus = 'enabled' | 'candidate' | 'disabled';
 
+/** Direct is the default VidCore player; Embed servers appear in the source menu. */
+export type ProviderKind = 'direct' | 'embed';
+
 export interface ProviderMedia {
 	type: 'movie' | 'tv';
 	id: string;
@@ -58,6 +61,7 @@ export interface ProviderDefinition {
 	id: string;
 	label: string;
 	status: ProviderStatus;
+	kind: ProviderKind;
 	/** Selector position among enabled providers. Must be unique. */
 	rank: number;
 	urls: EmbedUrls;
@@ -73,6 +77,7 @@ export interface ProviderDefinition {
 export interface ProviderSummary {
 	id: string;
 	label: string;
+	kind: ProviderKind;
 	hasResume: boolean;
 	hasProgress: boolean;
 }
@@ -81,6 +86,7 @@ export interface ProviderSummary {
 export interface ResolvedProvider {
 	id: string;
 	label: string;
+	kind: ProviderKind;
 	buildUrl: (media: ProviderMedia) => string;
 	progress?: ProgressConfig;
 }

@@ -1,23 +1,26 @@
 /**
- * Public provider API. Callers use only these three functions plus the types;
+ * Public provider API. Callers use only these functions plus the types;
  * registry arrays, URL templates, origins, and parsers stay internal.
  */
 
-import { DEFAULT_PROVIDER_ID, PROVIDER_DEFINITIONS, validateRegistry } from './registry';
+import {
+	DEFAULT_PROVIDER_ID,
+	DIRECT_PROVIDER_ID,
+	PROVIDER_DEFINITIONS,
+	validateRegistry,
+} from './registry';
 import type { ProviderDefinition, ProviderMedia, ProviderSummary, ResolvedProvider } from './types';
 import { buildUrl } from './url-builders';
 import type { ProgressAdapter, ProgressAdapterId } from './progress/types';
-import { parseVidking } from './progress/vidking';
 import { parseVidlink } from './progress/vidlink';
 import { parseVidsrcFamily } from './progress/vidsrc-family';
 import { parseCineSrc } from './progress/cinesrc';
 
 export type { ParsedProgressEvent, ProgressAdapter, ProgressContext } from './progress/types';
 export type { ProviderMedia, ProviderSummary, ResolvedProvider } from './types';
-export { DEFAULT_PROVIDER_ID } from './registry';
+export { DEFAULT_PROVIDER_ID, DIRECT_PROVIDER_ID } from './registry';
 
 export const PROGRESS_ADAPTERS: Record<ProgressAdapterId, ProgressAdapter> = {
-	vidking: parseVidking,
 	vidlink: parseVidlink,
 	'vidsrc-family': parseVidsrcFamily,
 	cinesrc: parseCineSrc,
@@ -35,6 +38,7 @@ function toSummary(def: ProviderDefinition): ProviderSummary {
 	return {
 		id: def.id,
 		label: def.label,
+		kind: def.kind,
 		hasResume: Boolean(def.resume),
 		hasProgress: Boolean(def.progress),
 	};
@@ -44,6 +48,7 @@ function toResolved(def: ProviderDefinition): ResolvedProvider {
 	return {
 		id: def.id,
 		label: def.label,
+		kind: def.kind,
 		buildUrl: (media: ProviderMedia) => buildUrl(def.urls, def.resume, media),
 		...(def.progress ? { progress: def.progress } : {}),
 	};
@@ -52,6 +57,18 @@ function toResolved(def: ProviderDefinition): ResolvedProvider {
 /** Providers offered in the manual source selector, in rank order. */
 export function listEnabledProviders(): ProviderSummary[] {
 	return enabledDefinitions.map(toSummary);
+}
+
+/** Embed servers listed in the player server menu. */
+export function listEmbedProviders(): ProviderSummary[] {
+	return enabledDefinitions.filter((d) => d.kind === 'embed').map(toSummary);
+}
+
+/** The default Direct player. */
+export function getDirectProvider(): ProviderSummary {
+	const def = enabledDefinitions.find((d) => d.id === DIRECT_PROVIDER_ID);
+	if (!def) throw new Error('Direct provider is missing from the registry');
+	return toSummary(def);
 }
 
 /**
