@@ -1,7 +1,8 @@
 'use client';
 
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState, ViewTransition } from 'react';
 import Link, { useLinkStatus } from 'next/link';
+import { posterTransitionName } from '@/lib/poster-transition';
 import { StarIcon } from '@phosphor-icons/react';
 import type { Show } from '@/lib/types';
 import { tmdbImage, tmdbImageSrcSet } from '@/lib/tmdb-image';
@@ -69,7 +70,7 @@ function MediaCardComponent({
 	const score = show.vote_average;
 	const hasScore = score > 0;
 
-	if (!mediaType) return null;
+	if (mediaType !== 'movie' && mediaType !== 'tv') return null;
 
 
 	const meta = (
@@ -102,21 +103,27 @@ function MediaCardComponent({
 				)}
 			>
 				{imageUrl && !imageError ? (
-										<img
-						ref={imgRef}
-						src={imageUrl}
-						srcSet={imageSrcSet}
-						sizes={imageSizes}
-						alt=""
-						loading="lazy"
-						decoding="async"
-						onLoad={() => setIsImageLoaded(true)}
-						onError={() => setImageError(true)}
-						className={cn(
-							'absolute inset-0 size-full object-cover transform-gpu transition-[transform,scale,opacity] duration-(--duration-image) ease-entrance motion-safe:group-focus-visible:scale-104 motion-safe:group-can-hover:scale-104 motion-reduce:transform-none motion-reduce:transition-none',
-							isImageLoaded ? 'opacity-100' : 'opacity-0'
-						)}
-					/>
+					<ViewTransition
+						name={posterTransitionName(mediaType, show.id)}
+						share="morph"
+						default="none"
+					>
+						<img
+							ref={imgRef}
+							src={imageUrl}
+							srcSet={imageSrcSet}
+							sizes={imageSizes}
+							alt=""
+							loading="lazy"
+							decoding="async"
+							onLoad={() => setIsImageLoaded(true)}
+							onError={() => setImageError(true)}
+							className={cn(
+								'absolute inset-0 size-full object-cover transform-gpu transition-[transform,scale,opacity] duration-(--duration-image) ease-entrance motion-safe:group-focus-visible:scale-104 motion-safe:group-can-hover:scale-104 motion-reduce:transform-none motion-reduce:transition-none',
+								isImageLoaded ? 'opacity-100' : 'opacity-0'
+							)}
+						/>
+					</ViewTransition>
 				) : null}
 
 				{!usesPoster && (

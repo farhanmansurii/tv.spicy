@@ -76,11 +76,12 @@ export function Header({ className }: HeaderProps) {
 				)}
 			/>
 			<div
+				data-site-header-scrolled={scrolled ? '' : undefined}
 				className={cn(
 					'absolute inset-0 transition-opacity duration-250 ease-out',
 					scrolled
-						? 'border-b border-border bg-background opacity-100'
-						: 'border-b border-transparent bg-transparent opacity-0 pointer-events-none'
+						? 'bg-background/78 opacity-100 backdrop-blur-xl backdrop-saturate-150'
+						: 'pointer-events-none bg-transparent opacity-0'
 				)}
 			/>
 			<div className="relative mx-auto flex h-16 w-full items-center justify-between px-gutter">
