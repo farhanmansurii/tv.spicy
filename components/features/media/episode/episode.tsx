@@ -7,7 +7,7 @@ import { useEpisodeStore } from '@/store/episodeStore';
 import useTVShowStore from '@/store/recentsStore';
 import { useHaptics } from '@/hooks/use-haptics';
 
-import { listEnabledProviders, resolveProvider } from './providers';
+import { listEmbedProviders, resolveProvider } from './providers';
 import { usePlaybackProgress } from './use-playback-progress';
 import { PlayerControls } from './player-controls';
 
@@ -39,7 +39,7 @@ export default function Episode({
 	const pathname = usePathname();
 	const searchParams = useSearchParams();
 	const haptic = useHaptics();
-	const { selectedProvider, setProvider } = useProviderStore();
+	const { selectedProvider, lastEmbedProvider, setProvider } = useProviderStore();
 	const { setIsPlaying } = useEpisodeStore();
 	const { recentlyWatched, updatePlaybackProgress, flushPlaybackProgress } =
 		useTVShowStore();
@@ -205,7 +205,7 @@ export default function Episode({
 			<div className="relative w-full overflow-hidden rounded-sm border border-border bg-background">
 				<div className="relative aspect-video max-h-140 min-h-70 w-full">
 					<iframe
-						key={iframeKey}
+						key={`${currentProvider.id}-${iframeKey}`}
 						ref={iframeRef}
 						allowFullScreen
 						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
@@ -219,8 +219,9 @@ export default function Episode({
 
 			<div className="mt-3">
 				<PlayerControls
-					providers={listEnabledProviders()}
+					providers={listEmbedProviders()}
 					selectedProvider={currentProvider.id}
+					lastEmbedProvider={lastEmbedProvider}
 					onProviderChange={setProvider}
 					savedPositionSeconds={savedPositionSeconds}
 					onResume={handleResume}

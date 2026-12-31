@@ -22,67 +22,158 @@ import {
 	encodeSegment as enc,
 } from './url-builders';
 
-export const DEFAULT_PROVIDER_ID = 'cinesrc';
+export const DIRECT_PROVIDER_ID = 'direct';
+export const DEFAULT_PROVIDER_ID = DIRECT_PROVIDER_ID;
 
-const VIDKING_QUERY = {
-	color: 'ef4444',
-	nextEpisode: 'true',
-	episodeSelector: 'false',
-	autoplay: 'true',
+/** Site brand accent (`--brand: #f0b429`) without the leading hash. */
+const SITE_THEME = 'f0b429';
+
+const DIRECT_QUERY = {
+	theme: SITE_THEME,
+	autoPlay: 'true',
+	autoNext: 'true',
+	poster: 'true',
+	title: 'false',
+	chromecast: 'true',
+	sub: 'en',
 };
 
 export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
-	// ── Enabled ──────────────────────────────────────────────────────────────
+	// ── Direct (default) ─────────────────────────────────────────────────────
 
 	{
-		id: 'vidking',
-		label: 'Vidking',
+		id: DIRECT_PROVIDER_ID,
+		label: 'Direct',
 		status: 'enabled',
-		rank: 16,
+		kind: 'direct',
+		rank: 1,
 		urls: customEmbedUrls(
-			'https://www.vidking.net',
-			(id) => withQuery(`https://www.vidking.net/embed/movie/${enc(id)}`, VIDKING_QUERY),
+			'https://vidcore.to',
+			(id) => withQuery(`https://vidcore.to/movie/${enc(id)}`, DIRECT_QUERY),
 			(id, s, e) =>
-				withQuery(
-					`https://www.vidking.net/embed/tv/${enc(id)}/${enc(s)}/${enc(e)}`,
-					VIDKING_QUERY
-				)
+				withQuery(`https://vidcore.to/tv/${enc(id)}/${enc(s)}/${enc(e)}`, {
+					...DIRECT_QUERY,
+					nextButton: 'true',
+				})
 		),
-		progress: { origin: 'https://www.vidking.net', adapter: 'vidking' },
 		verification: {
-			checkedAt: '2026-07-14',
+			checkedAt: '2026-12-31',
 			movieRoute: 'reachable',
 			tvRoute: 'reachable',
-			playback: 'confirmed',
+			playback: 'pending',
+		},
+	},
+
+	// ── New embed servers ────────────────────────────────────────────────────
+
+	{
+		id: 'vidbolt',
+		label: 'VidBolt',
+		status: 'enabled',
+		kind: 'embed',
+		rank: 2,
+		urls: standardEmbedUrls('https://vidbolt.xyz'),
+		verification: {
+			checkedAt: '2026-12-31',
+			movieRoute: 'reachable',
+			tvRoute: 'reachable',
+			playback: 'pending',
+		},
+	},
+	{
+		id: 'vidsrc',
+		label: 'VidSrc',
+		status: 'enabled',
+		kind: 'embed',
+		rank: 3,
+		urls: standardEmbedUrls('https://vsembed.su'),
+		resume: queryResume('startAt'),
+		verification: {
+			checkedAt: '2026-12-31',
+			movieRoute: 'reachable',
+			tvRoute: 'reachable',
+			playback: 'pending',
+		},
+	},
+	{
+		id: 'vidy',
+		label: 'Vidy',
+		status: 'enabled',
+		kind: 'embed',
+		rank: 4,
+		urls: pathEmbedUrls('https://www.vidy.st'),
+		verification: {
+			checkedAt: '2026-12-31',
+			movieRoute: 'reachable',
+			tvRoute: 'reachable',
+			playback: 'pending',
+		},
+	},
+	{
+		id: 'vidrock',
+		label: 'Vidrock',
+		status: 'enabled',
+		kind: 'embed',
+		rank: 5,
+		urls: pathEmbedUrls('https://vidrock.net'),
+		verification: {
+			checkedAt: '2026-12-31',
+			movieRoute: 'blocked',
+			tvRoute: 'blocked',
+			playback: 'pending',
 		},
 	},
 	{
 		id: 'vidlink',
 		label: 'VidLink',
 		status: 'enabled',
-		rank: 3,
+		kind: 'embed',
+		rank: 6,
 		urls: pathEmbedUrls('https://vidlink.pro'),
 		resume: queryResume('startAt'),
 		progress: { origin: 'https://vidlink.pro', adapter: 'vidlink' },
 		verification: {
-			checkedAt: '2026-07-14',
+			checkedAt: '2026-12-31',
 			movieRoute: 'reachable',
 			tvRoute: 'reachable',
 			playback: 'confirmed',
 		},
 	},
 	{
+		id: 'superembed',
+		label: 'SuperEmbed',
+		status: 'enabled',
+		kind: 'embed',
+		rank: 7,
+		urls: customEmbedUrls(
+			'https://multiembed.mov',
+			(id) => `https://multiembed.mov/?video_id=${enc(id)}&tmdb=1`,
+			(id, s, e) =>
+				`https://multiembed.mov/?video_id=${enc(id)}&tmdb=1&s=${enc(s)}&e=${enc(e)}`
+		),
+		verification: {
+			checkedAt: '2026-12-31',
+			movieRoute: 'blocked',
+			tvRoute: 'blocked',
+			playback: 'pending',
+		},
+	},
+
+	// ── Existing embed servers kept after the 2026-12-31 health check ────────
+
+	{
 		id: 'vidfast',
 		label: 'Vidfast',
 		status: 'enabled',
-		rank: 2,
+		kind: 'embed',
+		rank: 8,
 		// vidfast.net now redirects to vidfast.vc (observed 2026-07-14); embed
 		// the final domain directly so the postMessage origin matches.
 		urls: pathEmbedUrls('https://vidfast.vc'),
 		resume: queryResume('t'),
 		progress: { origin: 'https://vidfast.vc', adapter: 'vidsrc-family' },
 		verification: {
-			checkedAt: '2026-07-14',
+			checkedAt: '2026-12-31',
 			movieRoute: 'reachable',
 			tvRoute: 'reachable',
 			playback: 'confirmed',
@@ -92,89 +183,41 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		id: 'vidzee',
 		label: 'VidZee',
 		status: 'enabled',
-		rank: 8,
+		kind: 'embed',
+		rank: 9,
 		urls: standardEmbedUrls('https://player.vidzee.wtf'),
 		resume: queryResume('startAt'),
 		verification: {
-			checkedAt: '2026-07-14',
+			checkedAt: '2026-12-31',
 			movieRoute: 'reachable',
 			tvRoute: 'reachable',
 			playback: 'confirmed',
-		},
-	},
-	{
-		id: 'embedmaster',
-		label: 'EmbedMaster',
-		status: 'enabled',
-		rank: 12,
-		// First-party docs at embedmaster.com/documentation/ — no account needed
-		// for basic iframe embeds. Own multi-server player, not a VidSrc wrapper.
-		// PlayerJS-style postMessage API (not the PLAYER_EVENT family) — no
-		// adapter yet; progress falls back to time-based estimation.
-		urls: pathEmbedUrls('https://embedmaster.link'),
-		verification: {
-			checkedAt: '2026-07-14',
-			movieRoute: 'reachable',
-			tvRoute: 'reachable',
-			// Added at product-owner request ahead of local/browser verification.
-			playback: 'pending',
 		},
 	},
 	{
 		id: 'vidapi',
 		label: 'VidAPI',
 		status: 'enabled',
-		rank: 5,
+		kind: 'embed',
+		rank: 10,
 		// Docs describe startAt/resumeAt and PLAYER_EVENT progress payloads, but
 		// also domain whitelisting — confirm third-party framing during browser QA.
 		urls: standardEmbedUrls('https://vidapi.ru'),
 		resume: queryResume('startAt'),
 		progress: { origin: 'https://vidapi.ru', adapter: 'vidsrc-family' },
 		verification: {
-			checkedAt: '2026-07-14',
+			checkedAt: '2026-12-31',
 			movieRoute: 'reachable',
 			tvRoute: 'reachable',
-			// Added at product-owner request ahead of local/browser verification.
 			playback: 'pending',
-		},
-	},
-
-	{
-		id: 'videasy',
-		label: 'VidEasy',
-		status: 'enabled',
-		rank: 10,
-		urls: pathEmbedUrls('https://player.videasy.to'),
-		verification: {
-			checkedAt: '2026-07-14',
-			movieRoute: 'reachable',
-			tvRoute: 'reachable',
-			playback: 'confirmed',
-		},
-	},
-	{
-		id: 'zxcstream',
-		label: 'ZXCStream',
-		status: 'enabled',
-		rank: 14,
-		urls: customEmbedUrls(
-			'https://zxcstream.xyz',
-			(id) => `https://zxcstream.xyz/player/movie/${enc(id)}`,
-			(id, s, e) => `https://zxcstream.xyz/player/tv/${enc(id)}/${enc(s)}/${enc(e)}`
-		),
-		resume: queryResume('startAt'),
-		verification: {
-			checkedAt: '2026-07-14',
-			movieRoute: 'reachable',
-			tvRoute: 'reachable',
-			playback: 'confirmed',
 		},
 	},
 	{
 		id: 'cinesrc',
 		label: 'CineSrc',
 		status: 'enabled',
-		rank: 1,
+		kind: 'embed',
+		rank: 11,
 		urls: customEmbedUrls(
 			'https://cinesrc.st',
 			(id) =>
@@ -199,7 +242,7 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		resume: queryResume('t'),
 		progress: { origin: 'https://cinesrc.st', adapter: 'cinesrc' },
 		verification: {
-			checkedAt: '2026-07-14',
+			checkedAt: '2026-12-31',
 			movieRoute: 'reachable',
 			tvRoute: 'reachable',
 			playback: 'confirmed',
@@ -212,6 +255,7 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		id: 'autoembed',
 		label: 'AutoEmbed',
 		status: 'disabled',
+		kind: 'embed',
 		rank: 40,
 		disabledReason: 'Configured host failed DNS verification on 2026-07-14.',
 		urls: standardEmbedUrls('https://player.autoembed.cc'),
@@ -221,6 +265,7 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		id: 'rivestream',
 		label: 'Rivestream',
 		status: 'disabled',
+		kind: 'embed',
 		rank: 41,
 		disabledReason: 'Provider domain failed DNS verification on 2026-07-14.',
 		urls: customEmbedUrls(
@@ -234,6 +279,7 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		id: 'toustream',
 		label: 'TouStream',
 		status: 'disabled',
+		kind: 'embed',
 		rank: 42,
 		disabledReason: 'Cloudflare response blocks third-party framing (verified 2026-07-14).',
 		urls: customEmbedUrls(
@@ -261,6 +307,9 @@ export function validateRegistry(definitions: ProviderDefinition[]): void {
 		if (ranks.has(def.rank)) problems.push(`duplicate rank ${def.rank} ("${def.id}")`);
 		ranks.add(def.rank);
 
+		if (def.kind !== 'direct' && def.kind !== 'embed') {
+			problems.push(`"${def.id}" kind must be "direct" or "embed"`);
+		}
 		if (!/^https:\/\/[^/]+$/.test(def.urls.origin)) {
 			problems.push(
 				`"${def.id}" origin must be a bare HTTPS origin, got "${def.urls.origin}"`
@@ -275,6 +324,11 @@ export function validateRegistry(definitions: ProviderDefinition[]): void {
 		if (def.progress && !/^https:\/\/[^/]+$/.test(def.progress.origin)) {
 			problems.push(`"${def.id}" progress origin must be a bare HTTPS origin`);
 		}
+	}
+
+	const enabledDirect = definitions.filter((d) => d.status === 'enabled' && d.kind === 'direct');
+	if (enabledDirect.length !== 1) {
+		problems.push('exactly one enabled Direct provider is required');
 	}
 
 	if (!definitions.some((d) => d.id === DEFAULT_PROVIDER_ID && d.status === 'enabled')) {

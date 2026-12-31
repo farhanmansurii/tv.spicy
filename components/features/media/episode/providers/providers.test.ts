@@ -9,6 +9,8 @@ import { test } from 'node:test';
 import {
 	buildProviderUrl,
 	DEFAULT_PROVIDER_ID,
+	DIRECT_PROVIDER_ID,
+	listEmbedProviders,
 	listEnabledProviders,
 	PROGRESS_ADAPTERS,
 	resolveProvider,
@@ -31,6 +33,7 @@ function def(overrides: Partial<ProviderDefinition>): ProviderDefinition {
 		id: 'x',
 		label: 'X',
 		status: 'candidate',
+		kind: 'embed',
 		rank: 99,
 		urls: standardEmbedUrls('https://example.com'),
 		...overrides,
@@ -86,21 +89,42 @@ test('validation rejects enabled providers without verification', () => {
 
 // ── Selector list ────────────────────────────────────────────────────────────
 
-test('enabled providers are rank-sorted with CineSrc first', () => {
+test('enabled providers are rank-sorted with Direct first', () => {
 	const list = listEnabledProviders();
-	assert.equal(list[0].id, 'cinesrc');
+	assert.equal(list[0].id, 'direct');
+	assert.equal(list[0].kind, 'direct');
 	assert.deepEqual(
 		list.map((p) => p.id),
 		[
-			'cinesrc',
-			'vidfast',
+			'direct',
+			'vidbolt',
+			'vidsrc',
+			'vidy',
+			'vidrock',
 			'vidlink',
-			'vidapi',
+			'superembed',
+			'vidfast',
 			'vidzee',
-			'videasy',
-			'embedmaster',
-			'zxcstream',
-			'vidking',
+			'vidapi',
+			'cinesrc',
+		]
+	);
+});
+
+test('embed menu lists the six new servers plus surviving existing embeds', () => {
+	assert.deepEqual(
+		listEmbedProviders().map((p) => p.id),
+		[
+			'vidbolt',
+			'vidsrc',
+			'vidy',
+			'vidrock',
+			'vidlink',
+			'superembed',
+			'vidfast',
+			'vidzee',
+			'vidapi',
+			'cinesrc',
 		]
 	);
 });
@@ -115,11 +139,13 @@ test('candidate and disabled providers never appear in selector results', () => 
 // ── Resolution ───────────────────────────────────────────────────────────────
 
 test('unknown and disabled ids resolve to the default', () => {
-	assert.equal(DEFAULT_PROVIDER_ID, 'cinesrc');
-	for (const id of ['nope', 'rivestream', 'toustream', '']) {
-		assert.equal(resolveProvider(id).id, 'cinesrc');
+	assert.equal(DEFAULT_PROVIDER_ID, 'direct');
+	assert.equal(DIRECT_PROVIDER_ID, 'direct');
+	for (const id of ['nope', 'rivestream', 'toustream', 'vidking', 'videasy', '']) {
+		assert.equal(resolveProvider(id).id, 'direct');
 	}
-	assert.equal(resolveProvider('vidking').id, 'vidking');
+	assert.equal(resolveProvider('vidlink').id, 'vidlink');
+	assert.equal(resolveProvider('direct').kind, 'direct');
 });
 
 // ── URL building ─────────────────────────────────────────────────────────────
@@ -131,14 +157,42 @@ test('movie and tv builders encode identifiers', () => {
 	);
 });
 
-test('videasy uses the direct player routes', () => {
+test('direct uses vidcore movie and tv routes with the site theme', () => {
 	assert.equal(
-		buildProviderUrl('videasy', { type: 'movie', id: '1368337' }),
-		'https://player.videasy.to/movie/1368337'
+		buildProviderUrl('direct', { type: 'movie', id: '550' }),
+		'https://vidcore.to/movie/550?theme=f0b429&autoPlay=true&autoNext=true&poster=true&title=false&chromecast=true&sub=en'
 	);
 	assert.equal(
-		buildProviderUrl('videasy', tv),
-		'https://player.videasy.to/tv/1399/1/1'
+		buildProviderUrl('direct', {
+			type: 'tv',
+			id: '1396',
+			seasonNumber: 1,
+			episodeNumber: 1,
+		}),
+		'https://vidcore.to/tv/1396/1/1?theme=f0b429&autoPlay=true&autoNext=true&poster=true&title=false&chromecast=true&sub=en&nextButton=true'
+	);
+});
+
+test('new embed servers use the verified movie and tv patterns', () => {
+	const movieId = { type: 'movie' as const, id: '550' };
+	const episode = { type: 'tv' as const, id: '1396', seasonNumber: 1, episodeNumber: 1 };
+	assert.equal(buildProviderUrl('vidbolt', movieId), 'https://vidbolt.xyz/embed/movie/550');
+	assert.equal(buildProviderUrl('vidbolt', episode), 'https://vidbolt.xyz/embed/tv/1396/1/1');
+	assert.equal(buildProviderUrl('vidsrc', movieId), 'https://vsembed.su/embed/movie/550');
+	assert.equal(buildProviderUrl('vidsrc', episode), 'https://vsembed.su/embed/tv/1396/1/1');
+	assert.equal(buildProviderUrl('vidy', movieId), 'https://www.vidy.st/movie/550');
+	assert.equal(buildProviderUrl('vidy', episode), 'https://www.vidy.st/tv/1396/1/1');
+	assert.equal(buildProviderUrl('vidrock', movieId), 'https://vidrock.net/movie/550');
+	assert.equal(buildProviderUrl('vidrock', episode), 'https://vidrock.net/tv/1396/1/1');
+	assert.equal(buildProviderUrl('vidlink', movieId), 'https://vidlink.pro/movie/550');
+	assert.equal(buildProviderUrl('vidlink', episode), 'https://vidlink.pro/tv/1396/1/1');
+	assert.equal(
+		buildProviderUrl('superembed', movieId),
+		'https://multiembed.mov/?video_id=550&tmdb=1'
+	);
+	assert.equal(
+		buildProviderUrl('superembed', episode),
+		'https://multiembed.mov/?video_id=1396&tmdb=1&s=1&e=1'
 	);
 });
 
@@ -175,7 +229,7 @@ test('tv urls require positive season and episode', () => {
 	]) {
 		assert.throws(() => buildProviderUrl('cinesrc', bad), /season\/episode/);
 	}
-	assert.throws(() => buildProviderUrl('cinesrc', { type: 'movie', id: '' }), /media id/);
+	assert.throws(() => buildProviderUrl('direct', { type: 'movie', id: '' }), /media id/);
 });
 
 test('withQuery composes with existing query strings', () => {
@@ -193,42 +247,15 @@ test('adapters reject malformed payloads and wrong media ids', () => {
 		assert.equal(adapter({ type: 'OTHER' }, ctx), null);
 	}
 	assert.equal(
-		PROGRESS_ADAPTERS.vidking(
+		PROGRESS_ADAPTERS.vidlink(
 			{
 				type: 'PLAYER_EVENT',
-				data: { event: 'timeupdate', id: 999, currentTime: 5, duration: 10 },
+				data: { event: 'timeupdate', mtmdbId: 999, currentTime: 5, duration: 10 },
 			},
 			ctx
 		),
 		null
 	);
-});
-
-test('vidking adapter parses its native payload', () => {
-	const parsed = PROGRESS_ADAPTERS.vidking(
-		{
-			type: 'PLAYER_EVENT',
-			data: {
-				event: 'timeupdate',
-				id: 1399,
-				currentTime: 30,
-				duration: 60,
-				progress: 50,
-				season: 1,
-				episode: 2,
-			},
-		},
-		ctx
-	);
-	assert.deepEqual(parsed, {
-		eventName: 'timeupdate',
-		mediaId: 1399,
-		currentTime: 30,
-		duration: 60,
-		progress: 50,
-		season: 1,
-		episode: 2,
-	});
 });
 
 test('vidlink adapter reads mtmdbId and derives progress', () => {
