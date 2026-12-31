@@ -273,7 +273,7 @@ function DetailHeroComponent({ show, type }: DetailHeroProps) {
 			<section
 				ref={sectionRef}
 				aria-labelledby="dv-title"
-				className="relative isolate flex hero-detail-height items-end overflow-hidden px-gutter pt-28 pb-10 md:min-h-screen md:pt-32 md:pb-20"
+				className="relative isolate -mt-(--header-height) flex hero-detail-height items-end overflow-hidden px-gutter pt-28 pb-bottom-nav md:min-h-screen md:pt-32 md:pb-20"
 			>
 				{/* Backdrop art. The shared transition stays on the image itself. */}
 				<div
@@ -319,7 +319,7 @@ function DetailHeroComponent({ show, type }: DetailHeroProps) {
 					{/* Overline / Caption */}
 					<p
 						ref={overlineRef}
-						className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-4 font-mono text-caption uppercase text-text tracking-label tabular-nums"
+						className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-soft tabular-nums"
 					>
 						<span
 							className="inline-block w-7 h-0.5 mr-1 bg-brand shrink-0"
@@ -329,7 +329,7 @@ function DetailHeroComponent({ show, type }: DetailHeroProps) {
 						{releaseYear && <span>{releaseYear}</span>}
 						{type === 'tv' && seasonsCount ? (
 							<span>
-								<span className="font-mono tabular-nums">
+								<span className="tabular-nums">
 									{seasonsCount}
 								</span>{' '}
 								{seasonsCount === 1 ? 'Season' : 'Seasons'}
@@ -338,18 +338,18 @@ function DetailHeroComponent({ show, type }: DetailHeroProps) {
 							<span>
 								{runtime >= 60 ? (
 									<>
-										<span className="font-mono tabular-nums">
+										<span className="tabular-nums">
 											{Math.floor(runtime / 60)}
 										</span>
 										h{' '}
-										<span className="font-mono tabular-nums">
+										<span className="tabular-nums">
 											{runtime % 60}
 										</span>
 										m
 									</>
 								) : (
 									<>
-										<span className="font-mono tabular-nums">
+										<span className="tabular-nums">
 											{runtime}
 										</span>
 										m
@@ -404,16 +404,16 @@ function DetailHeroComponent({ show, type }: DetailHeroProps) {
 							>
 								★
 							</span>
-							<span className="font-mono text-caption uppercase text-dim tracking-label">
+							<span className="text-small text-dim">
 								/ 10{voteCountText ? ` · ${voteCountText}` : ''}
 							</span>
 						</p>
 					) : (
 						<p
 							ref={ratingRef}
-							className="mt-5 mb-4 flex flex-wrap items-baseline gap-2.5 font-mono text-caption uppercase text-dim tracking-label"
+							className="mt-5 mb-4 flex flex-wrap items-baseline gap-2.5 text-small text-dim"
 						>
-							NOT YET RATED
+							Not yet rated
 						</p>
 					)}
 

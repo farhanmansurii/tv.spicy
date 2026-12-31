@@ -149,7 +149,7 @@ function EpisodeListRowComponent({
 						</h3>
 					)}
 
-					<span className="text-micro font-mono uppercase text-dim tracking-meta tabular-nums">
+					<span className="text-small text-dim tabular-nums">
 						{metaParts.join(' · ')}
 					</span>
 

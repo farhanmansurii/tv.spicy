@@ -44,30 +44,15 @@ const focusRing =
 /* ------------------------------------------------------------------ */
 
 function SectionHeading({
-	index,
 	title,
-	count,
 	action,
 }: {
-	index: string;
 	title: string;
-	count?: string;
 	action?: React.ReactNode;
 }) {
 	return (
 		<div className="mb-3.5 flex items-end gap-3">
-			<span
-				aria-hidden="true"
-				className="pb-1.25 font-mono text-caption leading-none tracking-label text-brand tabular-nums"
-			>
-				{index}
-			</span>
 			<h2 className="font-display text-display-row uppercase text-foreground">{title}</h2>
-			{count && (
-				<span className="hidden pb-1.25 font-mono text-caption leading-none tracking-meta-wide text-muted-foreground uppercase tabular-nums sm:block">
-					{count}
-				</span>
-			)}
 			{action && <div className="ml-auto flex shrink-0 items-center gap-3">{action}</div>}
 		</div>
 	);
@@ -121,7 +106,7 @@ function FilterTabs({ active, onChange }: { active: FilterType; onChange: (f: Fi
 							aria-pressed={isActive}
 							onClick={() => onChange(f.id)}
 							className={cn(
-								'relative min-h-11 px-1 pb-3 font-mono text-caption font-medium uppercase',
+								'relative min-h-11 px-1 pb-3 text-ui font-medium',
 								pressableControl,
 								focusRing,
 								isActive ? 'text-foreground' : 'text-muted-foreground can-hover:text-foreground'
@@ -164,15 +149,13 @@ function RecentSearches({
 	return (
 		<div className="flex flex-col">
 			<SectionHeading
-				index="01"
-				title="Recent Searches"
-				count={`${items.length} ${items.length === 1 ? 'title' : 'titles'}`}
+				title="Recent searches"
 				action={
 					<button
 						type="button"
 						onClick={onClear}
 						className={cn(
-							'min-h-11 px-1 font-mono text-caption uppercase tracking-label text-muted-foreground can-hover:text-foreground',
+							'min-h-11 px-1 text-small font-medium text-muted-foreground can-hover:text-foreground',
 							pressableControl,
 							focusRing
 						)}
@@ -207,7 +190,7 @@ function RecentSearches({
 											className="size-full object-cover"
 										/>
 									) : (
-										<span className="flex size-full items-center justify-center p-2 text-center font-mono text-micro uppercase leading-tight text-muted-foreground">
+										<span className="flex size-full items-center justify-center p-2 text-center text-small leading-tight text-muted-foreground">
 											{title}
 										</span>
 									)}
@@ -248,7 +231,7 @@ function TrendingGrid({ items, onSelect }: { items: Show[]; onSelect: (item: Sho
 	if (items.length === 0) return null;
 	return (
 		<div className="flex flex-col">
-			<SectionHeading index="01" title="Trending Now" count={`${items.length} titles`} />
+			<SectionHeading title="Trending now" />
 			<div className={GRID}>
 				{items.map((show, index) => (
 					<MediaCard
@@ -270,13 +253,11 @@ function TrendingGrid({ items, onSelect }: { items: Show[]; onSelect: (item: Sho
 /* ------------------------------------------------------------------ */
 
 function EditorialState({
-	kicker,
 	title,
 	body,
 	action,
 	role,
 }: {
-	kicker: string;
 	title: string;
 	body: string;
 	action: { label: string; onClick: () => void };
@@ -285,8 +266,7 @@ function EditorialState({
 	return (
 		<div className="border-t border-border pt-10 pb-16" role={role}>
 			<div className="max-w-prose">
-				<p className="font-mono text-caption uppercase tracking-label text-dim">{kicker}</p>
-				<h2 className="mt-4 font-display text-display-2 uppercase text-foreground">{title}</h2>
+				<h2 className="font-display text-display-2 uppercase text-foreground">{title}</h2>
 				<p className="mt-4 max-w-prose text-lede text-soft">{body}</p>
 				<button
 					type="button"
@@ -333,7 +313,7 @@ function Pagination({
 			>
 				<ArrowLeftIcon className="size-4" />
 			</button>
-			<span className="font-mono text-caption tracking-label text-muted-foreground uppercase tabular-nums">
+			<span className="text-small text-muted-foreground tabular-nums">
 				Page <span className="text-foreground">{page}</span> of {totalPages}
 			</span>
 			<button
@@ -472,13 +452,13 @@ export default function SearchPage() {
 			<div
 				className={cn(
 					'sticky z-40 transition-[background-color,border-color] duration-(--duration-ui) motion-reduce:transition-none',
-					'top-(--header-height) lg:mt-(--header-height)',
+					'top-(--header-height)',
 					'bg-background lg:bg-transparent',
 					scrolled && 'lg:border-b lg:border-border lg:bg-background'
 				)}
 			>
 				<Container className="pt-2 pb-0">
-					<div className="flex h-12 items-center gap-3 rounded-sm border border-border-strong bg-card px-4 transition-[border-color,box-shadow] duration-200 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand focus-within:ring-offset-2 focus-within:ring-offset-background">
+					<div className="flex h-12 items-center gap-3 rounded-full bg-card px-4 shadow-inset-line transition-[box-shadow] duration-200 focus-within:ring-1 focus-within:ring-brand/60">
 						<MagnifyingGlassIcon className="size-5 shrink-0 text-muted-foreground" />
 						<input
 							ref={inputRef}
@@ -504,7 +484,7 @@ export default function SearchPage() {
 								<XIcon className="size-4" weight="bold" />
 							</button>
 						)}
-						<kbd className="pointer-events-none hidden h-6 items-center gap-1 rounded-sm border border-border bg-muted px-1.5 font-mono text-micro font-medium tracking-label text-dim lg:flex">
+						<kbd className="pointer-events-none hidden h-6 items-center gap-1 rounded-md bg-muted px-1.5 font-mono text-micro font-medium text-dim lg:flex">
 							<span aria-hidden="true">⌘</span>K
 						</kbd>
 					</div>
@@ -534,7 +514,7 @@ export default function SearchPage() {
 						<TrendingGrid items={trending} onSelect={handleSelectShow} />
 					) : isTrendingLoading ? (
 						<div className="flex flex-col">
-							<SectionHeading index="01" title="Trending Now" />
+							<SectionHeading title="Trending now" />
 							<MediaLoader layout="grid" isVertical className="py-0" />
 						</div>
 					) : null)}
@@ -542,14 +522,8 @@ export default function SearchPage() {
 				{/* The heading stays put while the grid swaps, so nothing jumps */}
 				{hasQuery && !isError && (results.length > 0 || isFetching) && (
 					<div className="flex flex-col">
-						<p className="mb-2 truncate font-mono text-caption uppercase tracking-label text-dim">
-							&ldquo;{query}&rdquo;
-						</p>
-						<SectionHeading
-							index="01"
-							title="Results"
-							count={results.length > 0 ? `${results.length} titles` : undefined}
-						/>
+						<p className="mb-2 truncate text-small text-dim">&ldquo;{query}&rdquo;</p>
+						<SectionHeading title="Results" />
 						{showLoader ? (
 							<MediaLoader layout="grid" isVertical className="py-0" />
 						) : (
@@ -580,7 +554,6 @@ export default function SearchPage() {
 				{hasQuery && isError && (
 					<EditorialState
 						role="alert"
-						kicker="Search failed"
 						title="The projector jammed."
 						body="The archive did not answer. Try again, or search a shorter term."
 						action={{ label: 'Try again', onClick: () => void refetch() }}
@@ -589,7 +562,6 @@ export default function SearchPage() {
 
 				{showEmpty && (
 					<EditorialState
-						kicker={`No results for “${query}”`}
 						title="The reel came up empty."
 						body="Nothing in the archive matches that. Try a shorter term, or check the spelling."
 						action={{ label: 'Clear search', onClick: clearSearch }}

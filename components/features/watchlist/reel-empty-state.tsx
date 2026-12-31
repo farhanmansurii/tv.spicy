@@ -27,7 +27,7 @@ export function ReelEmptyState({
 			<h2 className="font-display text-display-2 text-balance uppercase leading-none text-foreground">
 				{title}
 			</h2>
-			<p className="max-w-md font-mono text-micro uppercase leading-relaxed tracking-meta text-dim">
+			<p className="max-w-md text-body leading-relaxed text-dim">
 				{caption}
 			</p>
 			<Button asChild className="mt-2 min-h-11">

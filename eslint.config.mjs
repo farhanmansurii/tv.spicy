@@ -18,6 +18,9 @@ const designSystemRules = [
 ]
 
 const config = [
+  {
+    ignores: ['.agents/**', '.cursor/**'],
+  },
   ...nextCoreWebVitals,
   {
     rules: {

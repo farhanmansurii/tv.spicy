@@ -55,12 +55,6 @@ const RecentlyWatchedComponent = () => {
 				<h2 className="font-display text-display-row text-balance uppercase text-foreground">
 					Continue Watching
 				</h2>
-				<span
-					aria-hidden="true"
-					className="hidden font-mono text-caption uppercase leading-none tracking-meta-wide text-dim tabular-nums sm:block"
-				>
-					{episodes.length} {episodes.length === 1 ? 'title' : 'titles'}
-				</span>
 				<button
 					type="button"
 					onClick={() => setConfirmOpen(true)}

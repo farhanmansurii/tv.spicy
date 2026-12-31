@@ -44,9 +44,9 @@ export default function GlobalError({
 	};
 
 	return (
-		<main className="flex min-h-error flex-col justify-center px-gutter pt-safe-header pb-16">
+		<main className="flex min-h-error flex-col justify-center px-gutter pt-8 pb-16">
 			<div className="max-w-prose">
-				<p className="flex items-center gap-2 font-mono text-caption uppercase tracking-label text-destructive">
+				<p className="flex items-center gap-2 text-small text-destructive">
 					<AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
 					Error
 				</p>
@@ -61,13 +61,13 @@ export default function GlobalError({
 				</p>
 
 				{error.digest ? (
-					<p className="mt-3 font-mono text-micro uppercase tracking-label text-dim">
+					<p className="mt-3 text-small text-dim">
 						Reference: {error.digest}
 					</p>
 				) : null}
 
 				{process.env.NODE_ENV === 'development' ? (
-					<p className="mt-3 truncate font-mono text-micro text-destructive">
+					<p className="mt-3 truncate text-small text-destructive">
 						{error.message}
 					</p>
 				) : null}
@@ -79,7 +79,7 @@ export default function GlobalError({
 				) : null}
 
 				{copyState === 'failed' ? (
-					<p role="status" className="mt-3 font-mono text-micro uppercase tracking-label text-destructive">
+					<p role="status" className="mt-3 text-small text-destructive">
 						Copy failed. Select the report and copy it by hand.
 					</p>
 				) : null}

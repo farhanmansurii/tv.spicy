@@ -9,14 +9,9 @@ export const metadata = {
 
 export default function NotFound() {
 	return (
-		<main className="flex min-h-error flex-col justify-center px-gutter pt-safe-header pb-16">
+		<main className="flex min-h-error flex-col justify-center px-gutter pt-8 pb-16">
 			<div className="max-w-prose">
-				<p className="font-mono text-caption uppercase tracking-label text-dim">
-					<span className="text-brand">404</span>
-					<span aria-hidden="true"> / </span>End of reel
-				</p>
-
-				<h1 className="mt-4 font-display text-display-2 uppercase text-text text-balance">
+				<h1 className="font-display text-display-2 uppercase text-text text-balance">
 					Nothing here but dust.
 				</h1>
 

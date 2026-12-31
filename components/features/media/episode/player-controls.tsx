@@ -51,7 +51,7 @@ function ResumeChip({ seconds, onResume }: ResumeChipProps) {
 				glassOrb,
 				orbPress,
 				'inline-flex min-h-11 items-center gap-1.5 px-3',
-				'font-mono text-caption font-medium tracking-meta text-muted-foreground',
+				'text-small font-medium text-muted-foreground',
 				'can-hover:text-foreground',
 				'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 			)}
@@ -59,7 +59,7 @@ function ResumeChip({ seconds, onResume }: ResumeChipProps) {
 		>
 			<ArrowCounterClockwiseIcon size={13} aria-hidden="true" />
 			<span className="hidden sm:inline">Resume</span>
-			<span className="tracking-meta text-muted-foreground">{formatTimestamp(seconds)}</span>
+			<span className="tabular-nums text-muted-foreground">{formatTimestamp(seconds)}</span>
 		</button>
 	);
 }
@@ -167,10 +167,7 @@ export function PlayerControls({
 			<div className="flex shrink-0 items-center gap-2">
 				<Select value={selectedProvider} onValueChange={onProviderChange}>
 					<SelectTrigger surface="field" aria-label="Streaming server">
-						<span
-							aria-hidden="true"
-							className="font-mono text-caption uppercase tracking-label text-muted-foreground"
-						>
+						<span aria-hidden="true" className="text-small text-muted-foreground">
 							Server
 						</span>
 						<SelectValue />

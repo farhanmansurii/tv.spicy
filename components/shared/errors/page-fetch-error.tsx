@@ -35,12 +35,8 @@ export function PageFetchError({
 			)}
 		>
 			<div className="w-full max-w-prose">
-				<p className="flex items-center gap-2 font-mono text-caption uppercase tracking-label text-destructive">
-					<WarningCircleIcon size={16} weight="fill" aria-hidden="true" />
-					Error
-				</p>
-
-				<h1 className="mt-4 font-display text-display-3 uppercase text-text text-balance">
+				<h1 className="flex items-center gap-2 font-display text-display-3 uppercase text-text text-balance">
+					<WarningCircleIcon size={18} weight="fill" className="text-destructive" aria-hidden="true" />
 					{title}
 				</h1>
 

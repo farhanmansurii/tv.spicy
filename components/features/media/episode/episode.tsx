@@ -198,7 +198,7 @@ export default function Episode({
 
 	return (
 		<div className="flex flex-col">
-			<p className="mb-2 font-mono text-caption uppercase tracking-label text-dim">
+			<p className="mb-2 text-small text-dim">
 				{nowPlayingCaption}
 			</p>
 

@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { ProgressiveImage } from '@/components/ui/progressive-image';
 
 const inputClassName =
-	'h-12 w-full rounded-sm border border-border-strong bg-card px-4 text-foreground placeholder:text-dim outline-none transition-[border-color,box-shadow] duration-(--duration-ui) focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background';
+	'h-12 w-full rounded-xl bg-card px-4 text-foreground placeholder:text-dim outline-none shadow-inset-line transition-[box-shadow] duration-(--duration-ui) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
 interface SignInPanelProps {
 	backdropPath: string | null;
@@ -75,6 +75,7 @@ export default function SignInPanel({ backdropPath, callbackUrl, errorParam }: S
 			    so the pill stays above the fold; at lg the caps come off and it
 			    fills the grid row instead. */}
 			<div className="relative order-first min-h-56 max-h-96 flex-1 overflow-hidden lg:order-last lg:min-h-0 lg:max-h-none">
+				<div className="absolute inset-0 bg-band" aria-hidden="true" />
 				<div className="absolute inset-0 bg-gradient-band" aria-hidden="true" />
 				{backdropPath && <ProgressiveImage path={backdropPath} priority />}
 				<div
@@ -89,14 +90,11 @@ export default function SignInPanel({ backdropPath, callbackUrl, errorParam }: S
 
 			<main className="order-last flex items-center px-gutter py-8 lg:order-first lg:py-0">
 				<div className="flex w-full max-w-md flex-col">
-					<p className="font-mono text-caption uppercase tracking-label text-dim">
-						Spicy TV
-					</p>
-					<h1 className="mt-3 font-display text-display-2 text-balance uppercase leading-none text-foreground">
+					<h1 className="font-display text-display-2 text-balance uppercase leading-none text-foreground">
 						Take your seat.
 					</h1>
-					<p className="mt-3 font-mono text-caption uppercase tracking-label text-dim">
-						Sync your list · Resume anywhere
+					<p className="mt-3 text-body text-dim">
+						Sync your list and resume anywhere.
 					</p>
 
 					<div className="mt-8 flex flex-col">
@@ -124,7 +122,7 @@ export default function SignInPanel({ backdropPath, callbackUrl, errorParam }: S
 						type="button"
 						onClick={() => setShowEmailForm((v) => !v)}
 						aria-expanded={showEmailForm}
-						className="mt-2 self-start font-mono text-micro uppercase tracking-meta text-dim transition-colors duration-(--duration-ui) can-hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+						className="mt-2 self-start text-small font-medium text-dim transition-colors duration-(--duration-ui) can-hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 					>
 						Have a password? Sign in with email
 					</button>
@@ -164,9 +162,7 @@ export default function SignInPanel({ backdropPath, callbackUrl, errorParam }: S
 							<p aria-live="polite" className="min-h-5 text-small text-destructive">
 								{emailError}
 							</p>
-							<p className="font-mono text-micro uppercase tracking-meta text-dim">
-								Existing accounts only
-							</p>
+							<p className="text-small text-dim">Existing accounts only</p>
 						</form>
 					)}
 				</div>

@@ -17,7 +17,7 @@ export default function Error({
 	return (
 		<div className="flex min-h-96 items-center px-gutter py-16">
 			<div className="w-full max-w-prose">
-				<p className="font-mono text-caption uppercase tracking-label text-destructive">
+				<p className="text-small text-destructive">
 					Error
 				</p>
 				<h2 className="mt-4 font-display text-display-3 uppercase text-text text-balance">

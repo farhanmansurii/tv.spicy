@@ -44,10 +44,10 @@ export function LibraryWatchlist() {
 			{filteredMovieWatchlist.length > 0 && (
 				<div className="flex flex-col gap-4 md:gap-5">
 					<div>
-						<p className="font-mono text-micro font-medium uppercase tracking-meta-wide text-muted-foreground">
+						<p className="text-small font-medium text-muted-foreground">
 							Movies
 						</p>
-						<p className="mt-1 font-mono text-micro uppercase tracking-meta text-muted-foreground">
+						<p className="mt-1 text-small text-muted-foreground">
 							{filteredMovieWatchlist.length} {filteredMovieWatchlist.length === 1 ? 'movie' : 'movies'}
 						</p>
 					</div>
@@ -73,10 +73,10 @@ export function LibraryWatchlist() {
 			{filteredTVWatchlist.length > 0 && (
 				<div className="flex flex-col gap-4 md:gap-5">
 					<div>
-						<p className="font-mono text-micro font-medium uppercase tracking-meta-wide text-muted-foreground">
+						<p className="text-small font-medium text-muted-foreground">
 							TV Shows
 						</p>
-						<p className="mt-1 font-mono text-micro uppercase tracking-meta text-muted-foreground">
+						<p className="mt-1 text-small text-muted-foreground">
 							{filteredTVWatchlist.length} {filteredTVWatchlist.length === 1 ? 'show' : 'shows'}
 						</p>
 					</div>

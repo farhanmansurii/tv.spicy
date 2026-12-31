@@ -63,7 +63,7 @@ function TabButton({
 				<span
 					className={cn(
 						'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1',
-						'font-mono text-micro font-medium tabular-nums',
+						'text-micro font-medium tabular-nums',
 						active ? 'bg-brand text-brand-foreground' : 'bg-muted text-muted-foreground'
 					)}
 				>
@@ -71,7 +71,7 @@ function TabButton({
 				</span>
 			)}
 			{active && (
-				<span className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-brand" />
+				<span className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-brand" />
 			)}
 		</button>
 	);
@@ -138,7 +138,7 @@ export default function LibraryPage() {
 
 	if (isPending) {
 		return (
-			<div role="status" aria-label="Loading your library" className="min-h-screen mt-20 bg-background">
+			<div role="status" aria-label="Loading your library" className="min-h-screen bg-background">
 				<div className="w-full px-gutter pt-8 pb-6 md:pt-12 md:pb-8">
 					<div className="flex flex-col gap-4">
 						<Skeleton className="h-3 w-36 rounded-sm" />
@@ -170,20 +170,17 @@ export default function LibraryPage() {
 	}
 
 	return (
-		<div className="min-h-screen mt-20 bg-background">
+		<div className="min-h-screen bg-background">
 			{/* Header */}
 			<div className="w-full px-gutter pt-8 pb-6 md:pt-12 md:pb-8">
 				<div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
 					<div className="max-w-2xl">
-						<p className="font-mono text-caption uppercase tracking-label text-dim">
-							{isSignedIn ? 'Library · Synced' : 'Library · On this device'}
-						</p>
 						{isMounted && isAuthenticated && greetingMessage ? (
-							<h1 className="mt-3 font-display text-display-2 text-balance uppercase leading-none text-foreground">
+							<h1 className="font-display text-display-2 text-balance uppercase leading-none text-foreground">
 								{greetingMessage}
 							</h1>
 						) : (
-							<h1 className="mt-3 font-display text-display-2 text-balance uppercase leading-none text-foreground">
+							<h1 className="font-display text-display-2 text-balance uppercase leading-none text-foreground">
 								Your Library
 							</h1>
 						)}

@@ -92,22 +92,16 @@ export function AppSidebar() {
 								prefetch={false}
 								onClick={handleLinkClick}
 								className={cn(
-									'group flex items-center gap-3 px-3 py-3 rounded-sm',
+									'group flex min-h-10 items-center gap-3 rounded-lg px-3 py-2',
 									'text-title font-medium',
-									'transition-[color,background-color,border-color,transform] duration-(--duration-ui) ease-out',
+									'transition-[color,background-color,transform] duration-(--duration-ui) ease-out',
 									'touch-manipulation',
 									itemIsActive
-										? 'bg-foreground/[0.06] text-foreground'
-										: 'text-soft can-hover:bg-foreground/[0.03] can-hover:text-foreground'
+										? 'bg-foreground/[0.08] text-foreground'
+										: 'text-soft can-hover:bg-foreground/[0.04] can-hover:text-foreground'
 								)}
 							>
 								<span>{item.label}</span>
-								{itemIsActive && (
-									<span
-										aria-hidden="true"
-										className="ml-auto h-1.5 w-1.5 rounded-full bg-dim"
-									/>
-								)}
 							</Link>
 						);
 					})}
@@ -117,9 +111,7 @@ export function AppSidebar() {
 			<div className="border-t border-border/30">
 				<SidebarFooter className="px-4 py-4">
 					<div className="flex items-center justify-between">
-						<span className="font-mono text-caption uppercase tracking-label text-dim">
-							Account
-						</span>
+						<span className="text-small font-medium text-dim">Account</span>
 						<AuthButton />
 					</div>
 				</SidebarFooter>

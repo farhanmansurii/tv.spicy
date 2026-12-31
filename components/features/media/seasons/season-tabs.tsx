@@ -245,7 +245,7 @@ const SeasonTabs = ({ seasons, showId, showData, detailsPanel }: SeasonTabsProps
 	if (isError) {
 		return (
 			<div className="flex flex-col items-start gap-4 border-y border-line py-12">
-				<p className="m-0 flex items-center gap-2 font-mono text-caption uppercase tracking-label text-destructive">
+				<p className="m-0 flex items-center gap-2 text-small text-destructive">
 					<WarningCircleIcon size={14} weight="fill" aria-hidden="true" />
 					Error
 				</p>
@@ -304,16 +304,11 @@ const SeasonTabs = ({ seasons, showId, showData, detailsPanel }: SeasonTabsProps
 			>
 				{/* Section heading matching prototype */}
 				<div className="flex items-end justify-between border-b border-line-strong pb-4 mb-6">
-					<div className="flex items-baseline gap-3">
-						<span className="font-mono text-caption text-brand tracking-label tabular-nums" aria-hidden="true">
-							01
-						</span>
-						<h2 id="episodes-title" className="font-display text-display-2 uppercase leading-none text-foreground m-0">
-							Episodes
-						</h2>
-					</div>
+					<h2 id="episodes-title" className="font-display text-display-2 uppercase leading-none text-foreground m-0">
+						Episodes
+					</h2>
 					{countText && (
-						<span className="font-mono text-caption text-dim tracking-label uppercase tabular-nums">
+						<span className="text-small text-dim tabular-nums">
 							{countText}
 						</span>
 					)}

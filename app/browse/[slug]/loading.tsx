@@ -4,7 +4,7 @@ import Container from '@/components/shared/containers/container';
 
 export default function BrowseLoading() {
 	return (
-		<main className="min-h-screen bg-background pb-24 pt-safe-header text-foreground md:pb-28 md:pt-28">
+		<main className="min-h-screen bg-background pb-24 pt-8 text-foreground md:pb-28 md:pt-10">
 			<Container>
 				<header className="max-w-4xl border-l-2 border-brand pl-5 md:pl-7">
 					<Skeleton className="h-3 w-40 rounded-sm" />

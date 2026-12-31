@@ -34,7 +34,6 @@ function MediaRowComponent({
 	headerAction,
 	gridLayout = false,
 	ranked = false,
-	rowNumber,
 }: MediaRowProps) {
 	const effectiveIsVertical = isVertical ?? false;
 	const visualIsVertical = effectiveIsVertical || ranked;
@@ -257,28 +256,12 @@ function MediaRowComponent({
 				// same offset from the row above as a 2-line one, or the row rhythm
 				// changes with heading length.
 				<div className="mb-3.5 flex items-baseline gap-3 px-gutter md:mb-4">
-					{rowNumber !== undefined && (
-						<span
-							data-row-reveal-header
-							aria-hidden="true"
-							className="font-mono text-caption leading-none tracking-label text-brand tabular-nums"
-						>
-							{String(rowNumber).padStart(2, '0')}
-						</span>
-					)}
 					<h2
 						data-row-reveal-header
 						className="font-display text-display-row uppercase text-balance"
 					>
 						{text || ''}
 					</h2>
-					<span
-						data-row-reveal-header
-						aria-hidden="true"
-						className="hidden font-mono text-caption uppercase leading-none tracking-meta-wide text-dim tabular-nums sm:block"
-					>
-						{validShows.length} {validShows.length === 1 ? 'title' : 'titles'}
-					</span>
 					{(seeAllLink || headerAction || rowControls) && (
 						<div
 							data-row-reveal-header

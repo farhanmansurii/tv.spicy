@@ -28,7 +28,7 @@ function TooltipContent({
 				data-slot="tooltip-content"
 				sideOffset={sideOffset}
 				className={cn(
-					'z-50 origin-(--radix-tooltip-content-transform-origin) overflow-hidden rounded-sm border border-line bg-popover px-3 py-1.5 font-mono uppercase text-micro tracking-label text-dim shadow-md',
+					'z-50 origin-(--radix-tooltip-content-transform-origin) overflow-hidden rounded-sm border border-line bg-popover px-3 py-1.5 text-small text-dim shadow-md',
 					'transition-[opacity,transform] duration-150 ease-out',
 					'data-[state=closed]:scale-95 data-[state=closed]:opacity-0',
 					'motion-reduce:transition-none',

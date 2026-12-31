@@ -133,7 +133,7 @@ function LoadMore(props: { params: any }) {
 							>
 								{isLoadingMore ? 'Loading…' : 'Load more'}
 								{!isLoadingMore && (
-									<span className="font-mono text-xs tracking-meta text-dim tabular-nums">
+									<span className="text-small text-dim tabular-nums">
 										{data.length} shown
 									</span>
 								)}
