@@ -1,11 +1,15 @@
+import { HeroTransitionShell } from './hero-transition-shell';
+
 export function HeroSkeleton() {
 	return (
 		<section className="relative isolate flex min-h-screen items-end overflow-hidden px-gutter pt-28 pb-16 md:pt-32 md:pb-20 bg-background">
 			{/* Backdrop art skeleton */}
-			<div
-				className="absolute inset-0 -z-10 overflow-hidden bg-surface shadow-inset-line animate-pulse"
-				aria-hidden="true"
-			/>
+			<HeroTransitionShell>
+				<div
+					className="absolute inset-0 -z-10 overflow-hidden bg-surface shadow-inset-line animate-pulse"
+					aria-hidden="true"
+				/>
+			</HeroTransitionShell>
 
 			{/* Shade overlay */}
 			<div

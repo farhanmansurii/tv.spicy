@@ -1,6 +1,7 @@
 'use client';
 
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState, ViewTransition } from 'react';
+import { posterTransitionName } from '@/lib/poster-transition';
 import {
 	CheckIcon,
 	PlayIcon,
@@ -275,30 +276,36 @@ function DetailHeroComponent({ show, type }: DetailHeroProps) {
 				className="relative isolate flex hero-detail-height items-end overflow-hidden px-gutter pt-28 pb-10 md:min-h-screen md:pt-32 md:pb-20"
 			>
 				{/* Backdrop art */}
-				<div
-					ref={artRef}
-					className="absolute inset-0 -z-10 overflow-hidden bg-surface shadow-inset-line"
-					aria-hidden="true"
+				<ViewTransition
+					name={posterTransitionName(type, show.id ?? '')}
+					share="morph"
+					default="none"
 				>
-					{cleanBackdrop && !backdropError ? (
-						<picture>
-							{phonePoster && (
-								<source media="(max-width: 767px)" srcSet={tmdbImage(phonePoster, 'w780')} />
-							)}
-							<img
-							src={tmdbImage(cleanBackdrop, 'w1280')}
-							alt=""
-							loading="eager"
-							fetchPriority="high"
-							decoding="async"
-							onError={() => setBackdropError(true)}
-							className="size-full object-cover object-top md:object-center"
-						/>
-						</picture>
-					) : (
-						<MediaFallback variant="backdrop" />
-					)}
-				</div>
+					<div
+						ref={artRef}
+						className="absolute inset-0 -z-10 overflow-hidden bg-surface shadow-inset-line"
+						aria-hidden="true"
+					>
+						{cleanBackdrop && !backdropError ? (
+							<picture>
+								{phonePoster && (
+									<source media="(max-width: 767px)" srcSet={tmdbImage(phonePoster, 'w780')} />
+								)}
+								<img
+									src={tmdbImage(cleanBackdrop, 'w1280')}
+									alt=""
+									loading="eager"
+									fetchPriority="high"
+									decoding="async"
+									onError={() => setBackdropError(true)}
+									className="size-full object-cover object-top md:object-center"
+								/>
+							</picture>
+						) : (
+							<MediaFallback variant="backdrop" />
+						)}
+					</div>
+				</ViewTransition>
 
 				{/* Shade overlay */}
 				<div

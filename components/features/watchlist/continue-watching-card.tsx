@@ -1,7 +1,8 @@
 'use client';
 
-import React, { memo, useState } from 'react';
+import React, { memo, useState, ViewTransition } from 'react';
 import Link from 'next/link';
+import { posterTransitionName } from '@/lib/poster-transition';
 import { ArrowCounterClockwiseIcon, XIcon } from '@phosphor-icons/react';
 import { toast } from 'sonner';
 import type { ContinueWatchingItem } from '@/lib/continue-watching';
@@ -68,18 +69,24 @@ function ContinueWatchingCardComponent({ item, index }: ContinueWatchingCardProp
 			>
 				<span className="relative isolate block aspect-video w-full overflow-hidden rounded-sm bg-gradient-card-placeholder">
 					{hasImage && (
-						<img
-							src={tmdbImage(imagePath!, 'w780')}
-							alt=""
-							onLoad={() => setImageLoaded(true)}
-							onError={() => setImageError(true)}
-							loading={index < 4 ? 'eager' : 'lazy'}
-							decoding="async"
-							className={cn(
-								'absolute inset-0 size-full object-cover transform-gpu transition-[transform,scale,opacity] duration-(--duration-image) ease-entrance motion-safe:group-can-hover/card:scale-104 motion-reduce:transition-none',
-								imageLoaded ? 'opacity-100' : 'opacity-0'
-							)}
-						/>
+						<ViewTransition
+							name={posterTransitionName(item.mediaType, item.mediaId)}
+							share="morph"
+							default="none"
+						>
+							<img
+								src={tmdbImage(imagePath!, 'w780')}
+								alt=""
+								onLoad={() => setImageLoaded(true)}
+								onError={() => setImageError(true)}
+								loading={index < 4 ? 'eager' : 'lazy'}
+								decoding="async"
+								className={cn(
+									'absolute inset-0 size-full object-cover transform-gpu transition-[transform,scale,opacity] duration-(--duration-image) ease-entrance motion-safe:group-can-hover/card:scale-104 motion-reduce:transition-none',
+									imageLoaded ? 'opacity-100' : 'opacity-0'
+								)}
+							/>
+						</ViewTransition>
 					)}
 					{!hasImage && (
 						<MediaFallback variant="still" label={title} className="absolute inset-0" />
