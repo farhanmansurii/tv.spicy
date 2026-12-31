@@ -1,13 +1,9 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import {
-	DEFAULT_PROVIDER_ID,
-	DIRECT_PROVIDER_ID,
-} from '@/components/features/media/episode/providers/registry';
+import { DEFAULT_PROVIDER_ID } from '@/components/features/media/episode/providers/registry';
 
 interface ProviderStore {
 	selectedProvider: string;
-	lastEmbedProvider: string | null;
 	setProvider: (provider: string) => void;
 }
 
@@ -17,13 +13,7 @@ const useProviderStore = create<ProviderStore>()(
 	persist(
 		(set) => ({
 			selectedProvider: DEFAULT_PROVIDER_ID,
-			lastEmbedProvider: null,
-			setProvider: (provider: string) =>
-				set((state) => ({
-					selectedProvider: provider,
-					lastEmbedProvider:
-						provider === DIRECT_PROVIDER_ID ? state.lastEmbedProvider : provider,
-				})),
+			setProvider: (provider: string) => set({ selectedProvider: provider }),
 		}),
 		{
 			name: 'watvg-provider-storage',
@@ -41,15 +31,7 @@ const useProviderStore = create<ProviderStore>()(
 				if (REMOVED_PROVIDER_IDS.has(selectedProvider) || !selectedProvider) {
 					selectedProvider = DEFAULT_PROVIDER_ID;
 				}
-				const lastEmbedProvider =
-					state?.lastEmbedProvider &&
-					state.lastEmbedProvider !== DIRECT_PROVIDER_ID &&
-					!REMOVED_PROVIDER_IDS.has(state.lastEmbedProvider)
-						? state.lastEmbedProvider
-						: selectedProvider === DIRECT_PROVIDER_ID
-							? null
-							: selectedProvider;
-				return { selectedProvider, lastEmbedProvider };
+				return { selectedProvider };
 			},
 		}
 	)

@@ -5,7 +5,6 @@
 
 import {
 	DEFAULT_PROVIDER_ID,
-	DIRECT_PROVIDER_ID,
 	PROVIDER_DEFINITIONS,
 	validateRegistry,
 } from './registry';
@@ -57,18 +56,6 @@ function toResolved(def: ProviderDefinition): ResolvedProvider {
 /** Providers offered in the manual source selector, in rank order. */
 export function listEnabledProviders(): ProviderSummary[] {
 	return enabledDefinitions.map(toSummary);
-}
-
-/** Embed servers listed in the player server menu. */
-export function listEmbedProviders(): ProviderSummary[] {
-	return enabledDefinitions.filter((d) => d.kind === 'embed').map(toSummary);
-}
-
-/** The default Direct player. */
-export function getDirectProvider(): ProviderSummary {
-	const def = enabledDefinitions.find((d) => d.id === DIRECT_PROVIDER_ID);
-	if (!def) throw new Error('Direct provider is missing from the registry');
-	return toSummary(def);
 }
 
 /**

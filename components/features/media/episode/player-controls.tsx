@@ -15,7 +15,7 @@ import {
 	SelectValue,
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
-import { DIRECT_PROVIDER_ID, type ProviderSummary } from './providers';
+import type { ProviderSummary } from './providers';
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -102,7 +102,6 @@ function EpisodePill({
 interface PlayerControlsProps {
 	providers: ProviderSummary[];
 	selectedProvider: string;
-	lastEmbedProvider: string | null;
 	onProviderChange: (id: string) => void;
 	/** Seconds of saved progress. Shows a resume chip when > 30. */
 	savedPositionSeconds: number;
@@ -123,7 +122,6 @@ interface PlayerControlsProps {
 export function PlayerControls({
 	providers,
 	selectedProvider,
-	lastEmbedProvider,
 	onProviderChange,
 	savedPositionSeconds,
 	onResume,
@@ -138,21 +136,6 @@ export function PlayerControls({
 	const showResumeChip = !hasResumed && savedPositionSeconds > 30;
 	const isSeries = mediaType === 'tv';
 	const showNavigation = isSeries && (onNextEpisode || onPreviousEpisode);
-	const isDirect = selectedProvider === DIRECT_PROVIDER_ID;
-	const embedFallback = providers[0]?.id;
-	const rememberedEmbed =
-		lastEmbedProvider && providers.some((provider) => provider.id === lastEmbedProvider)
-			? lastEmbedProvider
-			: embedFallback;
-	const embedSelection = isDirect ? rememberedEmbed : selectedProvider;
-
-	const selectDirect = () => {
-		if (!isDirect) onProviderChange(DIRECT_PROVIDER_ID);
-	};
-
-	const selectEmbed = () => {
-		if (isDirect && embedSelection) onProviderChange(embedSelection);
-	};
 
 	return (
 		<div className="flex flex-wrap items-center justify-between gap-2">
@@ -180,59 +163,26 @@ export function PlayerControls({
 				)}
 			</div>
 
-			{/* Right side: Direct vs Embed, the server menu, and the sticky close */}
+			{/* Right side: the server menu and the sticky close */}
 			<div className="flex shrink-0 items-center gap-2">
-				<div className="flex items-center gap-2" role="group" aria-label="Playback source">
-					<button
-						type="button"
-						onClick={selectDirect}
-						aria-pressed={isDirect}
-						className={cn(
-							glassOrb,
-							orbPress,
-							'inline-flex min-h-11 items-center px-4 font-mono text-caption uppercase tracking-label',
-							isDirect ? 'text-foreground' : 'text-muted-foreground',
-							'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
-						)}
-					>
-						Direct
-					</button>
-					<button
-						type="button"
-						onClick={selectEmbed}
-						aria-pressed={!isDirect}
-						className={cn(
-							glassOrb,
-							orbPress,
-							'inline-flex min-h-11 items-center px-4 font-mono text-caption uppercase tracking-label',
-							!isDirect ? 'text-foreground' : 'text-muted-foreground',
-							'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
-						)}
-					>
-						Embed
-					</button>
-				</div>
-
-				{!isDirect && embedSelection && (
-					<Select value={embedSelection} onValueChange={onProviderChange}>
-						<SelectTrigger surface="field" aria-label="Streaming server">
-							<span
-								aria-hidden="true"
-								className="font-mono text-caption uppercase tracking-label text-muted-foreground"
-							>
-								Server
-							</span>
-							<SelectValue />
-						</SelectTrigger>
-						<SelectContent surface="glass" align="end">
-							{providers.map((provider) => (
-								<SelectItem key={provider.id} value={provider.id} surface="glass">
-									{provider.label}
-								</SelectItem>
-							))}
-						</SelectContent>
-					</Select>
-				)}
+				<Select value={selectedProvider} onValueChange={onProviderChange}>
+					<SelectTrigger surface="field" aria-label="Streaming server">
+						<span
+							aria-hidden="true"
+							className="font-mono text-caption uppercase tracking-label text-muted-foreground"
+						>
+							Server
+						</span>
+						<SelectValue />
+					</SelectTrigger>
+					<SelectContent surface="glass" align="end">
+						{providers.map((provider) => (
+							<SelectItem key={provider.id} value={provider.id} surface="glass">
+								{provider.label}
+							</SelectItem>
+						))}
+					</SelectContent>
+				</Select>
 
 				{isSticky && onCloseSticky && (
 					<button
