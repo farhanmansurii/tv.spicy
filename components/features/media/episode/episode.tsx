@@ -7,7 +7,7 @@ import { useEpisodeStore } from '@/store/episodeStore';
 import useTVShowStore from '@/store/recentsStore';
 import { useHaptics } from '@/hooks/use-haptics';
 
-import { listEmbedProviders, resolveProvider } from './providers';
+import { listEnabledProviders, resolveProvider } from './providers';
 import { usePlaybackProgress } from './use-playback-progress';
 import { PlayerControls } from './player-controls';
 
@@ -39,7 +39,7 @@ export default function Episode({
 	const pathname = usePathname();
 	const searchParams = useSearchParams();
 	const haptic = useHaptics();
-	const { selectedProvider, lastEmbedProvider, setProvider } = useProviderStore();
+	const { selectedProvider, setProvider } = useProviderStore();
 	const { setIsPlaying } = useEpisodeStore();
 	const { recentlyWatched, updatePlaybackProgress, flushPlaybackProgress } =
 		useTVShowStore();
@@ -219,9 +219,8 @@ export default function Episode({
 
 			<div className="mt-3">
 				<PlayerControls
-					providers={listEmbedProviders()}
+					providers={listEnabledProviders()}
 					selectedProvider={currentProvider.id}
-					lastEmbedProvider={lastEmbedProvider}
 					onProviderChange={setProvider}
 					savedPositionSeconds={savedPositionSeconds}
 					onResume={handleResume}

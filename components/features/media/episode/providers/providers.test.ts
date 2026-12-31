@@ -10,7 +10,6 @@ import {
 	buildProviderUrl,
 	DEFAULT_PROVIDER_ID,
 	DIRECT_PROVIDER_ID,
-	listEmbedProviders,
 	listEnabledProviders,
 	PROGRESS_ADAPTERS,
 	resolveProvider,
@@ -97,24 +96,6 @@ test('enabled providers are rank-sorted with Direct first', () => {
 		list.map((p) => p.id),
 		[
 			'direct',
-			'vidbolt',
-			'vidsrc',
-			'vidy',
-			'vidrock',
-			'vidlink',
-			'superembed',
-			'vidfast',
-			'vidzee',
-			'vidapi',
-			'cinesrc',
-		]
-	);
-});
-
-test('embed menu lists the six new servers plus surviving existing embeds', () => {
-	assert.deepEqual(
-		listEmbedProviders().map((p) => p.id),
-		[
 			'vidbolt',
 			'vidsrc',
 			'vidy',
