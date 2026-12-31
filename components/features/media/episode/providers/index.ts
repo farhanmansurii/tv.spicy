@@ -14,6 +14,7 @@ import type { ProgressAdapter, ProgressAdapterId } from './progress/types';
 import { parseVidlink } from './progress/vidlink';
 import { parseVidsrcFamily } from './progress/vidsrc-family';
 import { parseCineSrc } from './progress/cinesrc';
+import { parseBeamcube } from './progress/beamcube';
 
 export type { ParsedProgressEvent, ProgressAdapter, ProgressContext } from './progress/types';
 export type { ProviderMedia, ProviderSummary, ResolvedProvider } from './types';
@@ -23,6 +24,7 @@ export const PROGRESS_ADAPTERS: Record<ProgressAdapterId, ProgressAdapter> = {
 	vidlink: parseVidlink,
 	'vidsrc-family': parseVidsrcFamily,
 	cinesrc: parseCineSrc,
+	beamcube: parseBeamcube,
 };
 
 if (process.env.NODE_ENV !== 'production') {

@@ -67,11 +67,45 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 	// ── New embed servers ────────────────────────────────────────────────────
 
 	{
+		id: 'beamcube',
+		label: 'Beamcube',
+		status: 'enabled',
+		kind: 'embed',
+		rank: 2,
+		urls: customEmbedUrls(
+			'https://embed.beamcube.top',
+			(id) =>
+				withQuery(`https://embed.beamcube.top/embed/movie/${enc(id)}`, {
+					autoplay: '1',
+					sub: 'en',
+					color: SITE_THEME,
+					next: '0',
+					episodes: '0',
+				}),
+			(id, s, e) =>
+				withQuery(`https://embed.beamcube.top/embed/tv/${enc(id)}/${enc(s)}/${enc(e)}`, {
+					autoplay: '1',
+					sub: 'en',
+					color: SITE_THEME,
+					next: '0',
+					episodes: '0',
+				})
+		),
+		resume: queryResume('start'),
+		progress: { origin: 'https://embed.beamcube.top', adapter: 'beamcube' },
+		verification: {
+			checkedAt: '2026-12-31',
+			movieRoute: 'reachable',
+			tvRoute: 'reachable',
+			playback: 'pending',
+		},
+	},
+	{
 		id: 'vidbolt',
 		label: 'VidBolt',
 		status: 'enabled',
 		kind: 'embed',
-		rank: 2,
+		rank: 3,
 		urls: standardEmbedUrls('https://vidbolt.xyz'),
 		verification: {
 			checkedAt: '2026-12-31',
@@ -85,7 +119,7 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		label: 'VidSrc',
 		status: 'enabled',
 		kind: 'embed',
-		rank: 3,
+		rank: 4,
 		urls: standardEmbedUrls('https://vsembed.su'),
 		resume: queryResume('startAt'),
 		verification: {
@@ -100,7 +134,7 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		label: 'Vidy',
 		status: 'enabled',
 		kind: 'embed',
-		rank: 4,
+		rank: 5,
 		urls: pathEmbedUrls('https://www.vidy.st'),
 		verification: {
 			checkedAt: '2026-12-31',
@@ -114,7 +148,7 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		label: 'Vidrock',
 		status: 'enabled',
 		kind: 'embed',
-		rank: 5,
+		rank: 6,
 		urls: pathEmbedUrls('https://vidrock.net'),
 		verification: {
 			checkedAt: '2026-12-31',
@@ -128,7 +162,7 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		label: 'VidLink',
 		status: 'enabled',
 		kind: 'embed',
-		rank: 6,
+		rank: 7,
 		urls: pathEmbedUrls('https://vidlink.pro'),
 		resume: queryResume('startAt'),
 		progress: { origin: 'https://vidlink.pro', adapter: 'vidlink' },
@@ -144,7 +178,7 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		label: 'SuperEmbed',
 		status: 'enabled',
 		kind: 'embed',
-		rank: 7,
+		rank: 8,
 		urls: customEmbedUrls(
 			'https://multiembed.mov',
 			(id) => `https://multiembed.mov/?video_id=${enc(id)}&tmdb=1`,
@@ -166,7 +200,7 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		label: 'Vidfast',
 		status: 'enabled',
 		kind: 'embed',
-		rank: 8,
+		rank: 9,
 		// vidfast.net now redirects to vidfast.vc (observed 2026-07-14); embed
 		// the final domain directly so the postMessage origin matches.
 		urls: pathEmbedUrls('https://vidfast.vc'),
@@ -184,7 +218,7 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		label: 'VidZee',
 		status: 'enabled',
 		kind: 'embed',
-		rank: 9,
+		rank: 10,
 		urls: standardEmbedUrls('https://player.vidzee.wtf'),
 		resume: queryResume('startAt'),
 		verification: {
@@ -199,7 +233,7 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		label: 'VidAPI',
 		status: 'enabled',
 		kind: 'embed',
-		rank: 10,
+		rank: 11,
 		// Docs describe startAt/resumeAt and PLAYER_EVENT progress payloads, but
 		// also domain whitelisting — confirm third-party framing during browser QA.
 		urls: standardEmbedUrls('https://vidapi.ru'),
@@ -217,7 +251,7 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		label: 'CineSrc',
 		status: 'enabled',
 		kind: 'embed',
-		rank: 11,
+		rank: 12,
 		urls: customEmbedUrls(
 			'https://cinesrc.st',
 			(id) =>

@@ -27,7 +27,7 @@ export type ProgressAdapter = (
 	context: ProgressContext
 ) => ParsedProgressEvent | null;
 
-export type ProgressAdapterId = 'vidlink' | 'vidsrc-family' | 'cinesrc';
+export type ProgressAdapterId = 'vidlink' | 'vidsrc-family' | 'cinesrc' | 'beamcube';
 
 /** Parse a payload that may arrive as a JSON string or an object. */
 export function coercePayload(data: unknown): Record<string, unknown> | null {

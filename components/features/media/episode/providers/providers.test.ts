@@ -96,6 +96,7 @@ test('enabled providers are rank-sorted with Direct first', () => {
 		list.map((p) => p.id),
 		[
 			'direct',
+			'beamcube',
 			'vidbolt',
 			'vidsrc',
 			'vidy',
@@ -157,6 +158,18 @@ test('direct uses vidcore movie and tv routes with the site theme', () => {
 test('new embed servers use the verified movie and tv patterns', () => {
 	const movieId = { type: 'movie' as const, id: '550' };
 	const episode = { type: 'tv' as const, id: '1396', seasonNumber: 1, episodeNumber: 1 };
+	assert.equal(
+		buildProviderUrl('beamcube', movieId),
+		'https://embed.beamcube.top/embed/movie/550?autoplay=1&sub=en&color=f0b429&next=0&episodes=0'
+	);
+	assert.equal(
+		buildProviderUrl('beamcube', episode),
+		'https://embed.beamcube.top/embed/tv/1396/1/1?autoplay=1&sub=en&color=f0b429&next=0&episodes=0'
+	);
+	assert.equal(
+		buildProviderUrl('beamcube', { ...episode, resumeSeconds: 90.8 }),
+		'https://embed.beamcube.top/embed/tv/1396/1/1?autoplay=1&sub=en&color=f0b429&next=0&episodes=0&start=90'
+	);
 	assert.equal(buildProviderUrl('vidbolt', movieId), 'https://vidbolt.xyz/embed/movie/550');
 	assert.equal(buildProviderUrl('vidbolt', episode), 'https://vidbolt.xyz/embed/tv/1396/1/1');
 	assert.equal(buildProviderUrl('vidsrc', movieId), 'https://vsembed.su/embed/movie/550');
@@ -276,4 +289,35 @@ test('vidsrc-family adapter accepts both event vocabularies', () => {
 		ctx
 	);
 	assert.equal(standard?.eventName, 'timeupdate');
+});
+
+test('beamcube adapter accepts player events and ignores other payloads', () => {
+	assert.equal(
+		PROGRESS_ADAPTERS.beamcube({ player: 'other', event: 'time', time: 10, duration: 100 }, ctx),
+		null
+	);
+	assert.equal(
+		PROGRESS_ADAPTERS.beamcube({ player: 'beamcube', event: 'ready' }, ctx),
+		null
+	);
+	const time = PROGRESS_ADAPTERS.beamcube(
+		{ player: 'beamcube', event: 'time', time: 30, duration: 120, season: 1, episode: 2 },
+		ctx
+	);
+	assert.equal(time?.eventName, 'timeupdate');
+	assert.equal(time?.progress, 25);
+	assert.equal(time?.season, 1);
+	assert.equal(time?.episode, 2);
+	const ended = PROGRESS_ADAPTERS.beamcube(
+		{ player: 'beamcube', event: 'ended', time: 120, duration: 120 },
+		ctx
+	);
+	assert.equal(ended?.eventName, 'ended');
+	assert.equal(ended?.progress, 100);
+	const episode = PROGRESS_ADAPTERS.beamcube(
+		{ player: 'beamcube', event: 'episode', time: 0, duration: 120, season: 2, episode: 3 },
+		ctx
+	);
+	assert.equal(episode?.season, 2);
+	assert.equal(episode?.episode, 3);
 });
