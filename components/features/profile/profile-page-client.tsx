@@ -49,7 +49,7 @@ interface StatCardProps {
 function StatCard({ value, label }: StatCardProps) {
 	return (
 		<Card className="p-4 lg:p-6">
-			<p className="font-mono text-micro uppercase tracking-meta text-dim">{label}</p>
+			<p className="text-small text-dim">{label}</p>
 			<p className="mt-2 font-display text-display-3 tabular-nums text-foreground">{value}</p>
 		</Card>
 	);
@@ -161,7 +161,7 @@ export default function ProfilePageClient({ session }: ProfilePageClientProps) {
 	}
 
 	return (
-		<div className="mt-20 min-h-screen bg-background">
+		<div className="min-h-screen bg-background">
 			<div className="px-gutter pt-8 pb-6 md:pt-12 md:pb-8">
 				<Card className="relative overflow-hidden p-4 md:p-6 lg:p-10">
 					<div className="relative z-10 flex flex-col items-center gap-4 md:flex-row md:items-start md:gap-6 lg:gap-8">
@@ -179,7 +179,7 @@ export default function ProfilePageClient({ session }: ProfilePageClientProps) {
 									<h1 className="font-display text-display-2 text-balance uppercase leading-none text-foreground">
 										{session.user?.name || 'Your account'}
 									</h1>
-									<p className="mt-2 flex items-center justify-center gap-2 font-mono text-micro uppercase tracking-meta text-dim md:justify-start">
+									<p className="mt-2 flex items-center justify-center gap-2 text-small text-dim md:justify-start">
 										<UserIcon className="size-4 shrink-0" aria-hidden="true" />
 										<span className="truncate">{session.user?.email}</span>
 									</p>
@@ -217,7 +217,7 @@ export default function ProfilePageClient({ session }: ProfilePageClientProps) {
 					<h2 className="font-display text-display-2 text-balance uppercase leading-none text-foreground">
 						Nothing on the reel yet.
 					</h2>
-					<p className="max-w-md font-mono text-micro uppercase leading-relaxed tracking-meta text-dim">
+					<p className="max-w-md text-body text-dim">
 						Save a film or series with its bookmark, and it will appear here.
 					</p>
 					<Button asChild className="mt-2">

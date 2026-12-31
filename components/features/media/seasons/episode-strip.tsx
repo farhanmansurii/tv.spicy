@@ -50,7 +50,7 @@ function EmptyEpisodes() {
 			<p className="font-display text-4xl uppercase leading-none text-foreground m-0">
 				No episodes on the reel.
 			</p>
-			<p className="font-mono text-caption uppercase tracking-label text-dim m-0">
+			<p className="text-small text-dim m-0">
 				Try selecting another season above.
 			</p>
 		</div>

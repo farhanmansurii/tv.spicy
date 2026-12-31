@@ -55,23 +55,10 @@ export default async function Page(props: PageProps) {
 	};
 
 	return (
-		<main className="min-h-screen bg-background pb-24 pt-safe-header text-foreground md:pb-28 md:pt-28">
+		<main className="min-h-screen bg-background pb-24 pt-8 text-foreground md:pb-28 md:pt-10">
 			<Container>
-				<header className="max-w-4xl border-l-2 border-brand pl-5 md:pl-7">
-					{/* Same recipe as a media row: accent index, then the label, then
-					    the Anton title and the count below. */}
-					<div className="flex items-baseline gap-3">
-						<span
-							aria-hidden="true"
-							className="font-mono text-caption leading-none tracking-label text-brand tabular-nums"
-						>
-							01
-						</span>
-						<p className="font-mono text-caption uppercase tracking-label text-muted-foreground">
-							{typeLabel} / Genre
-						</p>
-					</div>
-					<TitleDisplay title={title} className="mt-3" />
+				<header className="max-w-4xl">
+					<TitleDisplay title={title} />
 					<p className="mt-4 max-w-prose-secondary text-body leading-relaxed text-muted-foreground">
 						A curated selection of {title.toLowerCase()} {typePlural}.
 					</p>

@@ -2,7 +2,7 @@ import { HeroTransitionShell } from './hero-transition-shell';
 
 export function HeroSkeleton() {
 	return (
-		<section className="relative isolate flex min-h-screen items-end overflow-hidden px-gutter pt-28 pb-16 md:pt-32 md:pb-20 bg-background">
+		<section className="relative isolate -mt-(--header-height) flex min-h-screen items-end overflow-hidden bg-background px-gutter pt-28 pb-16 md:pt-32 md:pb-20">
 			{/* Backdrop art skeleton */}
 			<HeroTransitionShell>
 				<div
@@ -62,25 +62,14 @@ export function EditorialHeroSkeleton() {
 	return <HeroSkeleton />;
 }
 
-function AboutSkeleton({ type = 'tv' }: { type?: 'movie' | 'tv' }) {
-	const sectionIndex = type === 'tv' ? '02' : '01';
-
+function AboutSkeleton() {
 	return (
 		<section className="px-gutter mb-20 md:mb-28 scroll-mt-8">
 			{/* Section Heading */}
 			<div className="flex items-end gap-3.5 pb-5 border-b border-line-strong mb-7">
-				<span
-					className="pb-1 font-mono text-caption uppercase text-brand tracking-label tabular-nums"
-					aria-hidden="true"
-				>
-					{sectionIndex}
-				</span>
 				<h2 className="font-display text-display-2 uppercase tracking-normal text-text">
 					About
 				</h2>
-				<span className="ml-auto pb-1 text-right font-mono text-caption uppercase text-dim tracking-label tabular-nums">
-					The people / the picture
-				</span>
 			</div>
 
 			{/* Tabs skeleton */}
@@ -121,12 +110,6 @@ export function ShowContainerSkeleton({
 				<>
 					{/* Episodes Section Heading */}
 					<div className="flex items-end gap-3.5 pb-5 border-b border-line-strong mb-7">
-						<span
-							className="pb-1 font-mono text-caption uppercase text-brand tracking-label tabular-nums"
-							aria-hidden="true"
-						>
-							01
-						</span>
 						<h2 className="font-display text-display-2 uppercase tracking-normal text-text">
 							Episodes
 						</h2>
@@ -169,12 +152,6 @@ export function RelatedSkeleton() {
 		<section className="px-gutter mb-20 md:mb-28 scroll-mt-8">
 			{/* Section Heading */}
 			<div className="flex items-end gap-3.5 pb-5 border-b border-line-strong mb-7">
-				<span
-					className="pb-1 font-mono text-caption uppercase text-brand tracking-label tabular-nums"
-					aria-hidden="true"
-				>
-					03
-				</span>
 				<h2 className="font-display text-display-2 uppercase tracking-normal text-text">
 					More like this
 				</h2>

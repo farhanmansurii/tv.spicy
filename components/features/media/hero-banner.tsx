@@ -192,7 +192,7 @@ export function HeroBanner({
 					>
 						{/* Metadata — clean, minimal, Apple TV style */}
 						<div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 mb-6 md:mb-8">
-							<span className="text-micro md:text-xs font-semibold text-white/50 uppercase tracking-caps">
+							<span className="text-small font-medium text-white/60">
 								{type === 'tv' ? 'Series' : 'Movie'}
 							</span>
 

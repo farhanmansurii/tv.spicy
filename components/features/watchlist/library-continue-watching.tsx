@@ -73,7 +73,7 @@ export function LibraryContinueWatching() {
 			<div className="flex items-center justify-end">
 				<button
 					onClick={() => setConfirmOpen(true)}
-					className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 font-mono text-micro font-medium uppercase tracking-meta text-muted-foreground transition-colors duration-(--duration-ui) can-hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+					className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-small font-medium text-muted-foreground transition-colors duration-(--duration-ui) can-hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 				>
 					<TrashIcon size={13} />
 					<span className="hidden sm:inline">Clear History</span>

@@ -78,7 +78,7 @@ export default async function Page() {
 
 	return (
 		<div className="min-h-screen bg-background text-foreground pb-20">
-			<div className="-mt-(--header-height) lg:mt-0">
+			<div className="-mt-(--header-height)">
 				<EditorialHero shows={heroShows as unknown as HeroCarouselProps['shows']} type="tv" />
 			</div>
 

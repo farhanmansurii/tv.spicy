@@ -104,9 +104,6 @@ export function EditorialHeroRail({
 									)}
 								</span>
 								<span aria-hidden="true" className="grid min-w-0 gap-1">
-									<span className="font-mono text-caption leading-none">
-										{padIndex(index + 1)}
-									</span>
 									<span className="block truncate text-title font-semibold">
 										{item.title}
 									</span>

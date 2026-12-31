@@ -74,7 +74,7 @@ function MediaCardComponent({
 
 
 	const meta = (
-		<span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-micro uppercase leading-tight tracking-meta text-muted-foreground">
+		<span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-small leading-tight text-muted-foreground">
 			{year && <span className="tabular-nums">{year}</span>}
 			<span>{mediaType === 'tv' ? 'Series' : 'Movie'}</span>
 			{hasScore && (
@@ -94,11 +94,11 @@ function MediaCardComponent({
 			prefetch={false}
 			onClick={() => onClick?.(show)}
 			aria-label={ranked ? `Rank ${rank}: ${title}` : title}
-			className="group block w-full select-none rounded-sm outline-none transition-transform duration-(--duration-press) ease-out active:scale-97 motion-reduce:transition-none motion-reduce:active:scale-100"
+			className="group block w-full select-none rounded-xl outline-none transition-transform duration-(--duration-press) ease-out active:scale-97 motion-reduce:transition-none motion-reduce:active:scale-100"
 		>
 			<span
 				className={cn(
-					'relative isolate block w-full overflow-hidden rounded-sm bg-gradient-card-placeholder',
+					'relative isolate block w-full overflow-hidden rounded-xl bg-gradient-card-placeholder outline outline-1 outline-white/10 -outline-offset-1',
 					usesPoster ? 'aspect-2/3' : 'aspect-video'
 				)}
 			>
@@ -138,7 +138,7 @@ function MediaCardComponent({
 							aria-hidden="true"
 							className="absolute inset-x-3.5 bottom-3 z-20 grid gap-1"
 						>
-							<span className="line-clamp-2 font-display text-display-card uppercase">
+							<span className="line-clamp-2 text-title font-semibold text-foreground">
 								{title}
 							</span>
 							{meta}
@@ -149,17 +149,16 @@ function MediaCardComponent({
 				{ranked && (
 					<span
 						aria-hidden="true"
-						className="absolute top-2 left-2 z-20 rounded-full bg-brand px-2 py-1 font-mono text-micro leading-none font-semibold tracking-meta text-brand-foreground tabular-nums"
+						className="absolute top-2 left-2 z-20 rounded-full bg-brand px-2 py-1 text-micro font-semibold text-brand-foreground tabular-nums"
 					>
-						{String(rank).padStart(2, '0')}
+						{rank}
 					</span>
 				)}
 
-				<span aria-hidden="true" className="pointer-events-none absolute inset-0 z-30 rounded-sm shadow-inset-line" />
 				<NavigationPendingBar />
 				<span
 					aria-hidden="true"
-					className="absolute inset-0 z-30 rounded-sm border-2 border-brand opacity-0 transition-opacity duration-(--duration-ui) ease-out group-focus-visible:opacity-100 group-can-hover:opacity-100"
+					className="absolute inset-0 z-30 rounded-xl ring-2 ring-brand/80 opacity-0 transition-opacity duration-(--duration-ui) ease-out group-focus-visible:opacity-100 group-can-hover:opacity-100"
 				/>
 			</span>
 

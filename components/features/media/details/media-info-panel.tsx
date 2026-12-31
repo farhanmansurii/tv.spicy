@@ -89,7 +89,7 @@ function CastPortrait({ person }: { person: CastMember }) {
 			</div>
 			<p className="line-clamp-2 text-small font-semibold leading-snug text-text">{person.name}</p>
 			{person.character && (
-				<p className="mt-1 line-clamp-2 font-mono text-micro uppercase leading-snug tracking-meta text-dim">
+				<p className="mt-1 line-clamp-2 text-small leading-snug text-dim">
 					{person.character}
 				</p>
 			)}
@@ -200,8 +200,6 @@ function MediaInfoPanelComponent({ data, type, credits }: MediaInfoPanelProps) {
 		panelRef.current?.classList.add('dv-panel');
 	}, []);
 
-	const sectionIndex = type === 'tv' ? '02' : '01';
-
 	return (
 		<section
 			ref={sectionRef}
@@ -214,21 +212,12 @@ function MediaInfoPanelComponent({ data, type, credits }: MediaInfoPanelProps) {
 				ref={headRef}
 				className="flex items-end gap-3.5 pb-5 border-b border-line-strong mb-7"
 			>
-				<span
-					className="pb-1 font-mono text-caption uppercase text-brand tracking-label tabular-nums"
-					aria-hidden="true"
-				>
-					{sectionIndex}
-				</span>
 				<h2
 					id="about-title"
 					className="font-display text-display-2 uppercase tracking-normal text-text text-balance"
 				>
 					About
 				</h2>
-				<span className="ml-auto pb-1 text-right font-mono text-caption uppercase text-dim tracking-label tabular-nums">
-					The people / the picture
-				</span>
 			</div>
 
 			{/* Editorial Tabs */}
@@ -250,7 +239,7 @@ function MediaInfoPanelComponent({ data, type, credits }: MediaInfoPanelProps) {
 							</ul>
 							{cast.length > CAST_PORTRAITS && (
 								<p className="mt-8 max-w-prose text-small leading-relaxed text-dim">
-									<span className="mr-3 font-mono text-micro uppercase tracking-label text-muted-foreground">
+									<span className="mr-3 text-small text-muted-foreground">
 										Also starring
 									</span>
 									{cast
@@ -271,7 +260,7 @@ function MediaInfoPanelComponent({ data, type, credits }: MediaInfoPanelProps) {
 										key={`${member.name}-${idx}`}
 										className="pb-4 border-b border-line"
 									>
-										<span className="block mb-2 font-mono text-caption text-dim uppercase tracking-label truncate">
+										<span className="block mb-2 text-small text-dim truncate">
 											{member.job || 'Crew'}
 										</span>
 										<span className="font-semibold text-title text-text line-clamp-2">
@@ -288,7 +277,7 @@ function MediaInfoPanelComponent({ data, type, credits }: MediaInfoPanelProps) {
 						<dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-0">
 							{facts.map(([label, value]) => (
 								<div key={label} className="py-3.5 border-b border-line">
-									<dt className="font-mono text-caption uppercase text-dim tracking-label">
+									<dt className="text-small text-dim">
 										{label}
 									</dt>
 									<dd className="mt-2.5 font-sans text-body text-text tabular-nums">

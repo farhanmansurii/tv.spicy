@@ -20,7 +20,7 @@ export function Wordmark({ size = 'default', className }: WordmarkProps) {
 				aria-hidden="true"
 				className={cn('rounded-full bg-brand', size === 'sm' ? 'size-1.5' : 'size-2')}
 			/>
-			<span className="font-mono text-micro uppercase tracking-meta text-muted-foreground">TV</span>
+			<span className="text-small font-semibold text-soft">TV</span>
 		</span>
 	);
 }

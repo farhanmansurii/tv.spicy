@@ -67,7 +67,7 @@ export default function ProgressiveGenreRows({
 						}
 					>
 						Show more genres
-						<span className="font-mono text-xs tracking-meta text-dim tabular-nums">
+						<span className="text-small text-dim tabular-nums">
 							{remainingGenres} left
 						</span>
 					</Button>

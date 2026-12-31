@@ -22,14 +22,14 @@ describe('Seasons ordering and labeling', () => {
 		);
 	});
 
-	it('labels season 0 as SPECIALS and others as padded SEASON NN', () => {
+	it('labels season 0 as Specials and others as Season N', () => {
 		const formatLabel = (num: number) =>
-			num === 0 ? 'SPECIALS' : `SEASON ${String(num).padStart(2, '0')}`;
+			num === 0 ? 'Specials' : `Season ${num}`;
 
-		assert.equal(formatLabel(0), 'SPECIALS');
-		assert.equal(formatLabel(1), 'SEASON 01');
-		assert.equal(formatLabel(9), 'SEASON 09');
-		assert.equal(formatLabel(12), 'SEASON 12');
+		assert.equal(formatLabel(0), 'Specials');
+		assert.equal(formatLabel(1), 'Season 1');
+		assert.equal(formatLabel(9), 'Season 9');
+		assert.equal(formatLabel(12), 'Season 12');
 	});
 
 	it('detects generic "Episode N" titles to avoid redundant title rendering', () => {

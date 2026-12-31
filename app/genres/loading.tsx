@@ -5,7 +5,7 @@ const tileGrid = 'grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-c
 
 export default function GenresLoading() {
 	return (
-		<div className="min-h-screen mt-20 bg-background">
+		<div className="min-h-screen bg-background">
 			<Container>
 				<section className="section-spacing">
 					<Skeleton className="h-3 w-40 rounded-sm" />

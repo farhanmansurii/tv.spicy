@@ -30,13 +30,11 @@ function RowStatePanel({
 	state,
 	text,
 	hideHeader,
-	rowNumber,
 	onRetry,
 }: {
 	state: 'error' | 'empty';
 	text: string;
 	hideHeader: boolean;
-	rowNumber?: number;
 	onRetry: () => void;
 }) {
 	const isError = state === 'error';
@@ -45,25 +43,17 @@ function RowStatePanel({
 			<div className="px-gutter">
 				{!hideHeader && text && (
 					<div className="mb-3.5 flex items-end gap-3 md:mb-4">
-						{rowNumber !== undefined && (
-							<span
-								aria-hidden="true"
-								className="pb-1.25 font-mono text-caption leading-none tracking-label text-brand tabular-nums"
-							>
-								{String(rowNumber).padStart(2, '0')}
-							</span>
-						)}
 						<h2 className="font-display text-display-row uppercase">{text}</h2>
 					</div>
 				)}
 				<div
 					role={isError ? 'alert' : 'status'}
 					aria-live={isError ? 'assertive' : 'polite'}
-					className="flex min-h-56 flex-col items-start justify-center gap-3 rounded-sm border border-border bg-card/40 px-5 py-8 sm:px-6"
+					className="flex min-h-56 flex-col items-start justify-center gap-3 rounded-xl bg-card/40 px-5 py-8 sm:px-6"
 				>
-					<p className="flex items-center gap-2 font-mono text-caption uppercase tracking-label text-destructive">
+					<p className="flex items-center gap-2 text-small font-medium text-destructive">
 						{isError && <WarningCircleIcon size={16} weight="fill" aria-hidden="true" />}
-						{isError ? 'Signal lost' : 'Nothing scheduled'}
+						{isError ? 'Couldn’t load this row' : 'Nothing here yet'}
 					</p>
 					<p className="font-display text-display-4 uppercase text-foreground">
 						{isError ? 'The projector jammed.' : 'This reel is empty.'}
@@ -93,7 +83,6 @@ export default function DataRow({
 	isGenre = false,
 	hideHeader = false,
 	gridLayout = false,
-	rowNumber,
 }: DataRowProps) {
 	const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.05 });
 	const [hasMounted, setHasMounted] = useState(false);
@@ -166,7 +155,6 @@ export default function DataRow({
 					state="error"
 					text={text}
 					hideHeader={hideHeader}
-					rowNumber={rowNumber}
 					onRetry={() => refetch()}
 				/>
 			</div>
@@ -185,7 +173,6 @@ export default function DataRow({
 					state="empty"
 					text={text}
 					hideHeader={hideHeader}
-					rowNumber={rowNumber}
 					onRetry={() => refetch()}
 				/>
 			</div>
@@ -203,7 +190,6 @@ export default function DataRow({
 				hideHeader={hideHeader}
 				viewAllLink={viewAllLink}
 				ranked={showRank}
-				rowNumber={rowNumber}
 			/>
 		</div>
 	);

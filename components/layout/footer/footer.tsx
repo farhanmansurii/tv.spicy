@@ -35,7 +35,7 @@ const NAV_LINKS = [
 
 export default function Footer() {
 	return (
-		<footer className="w-full mt-section pb-8 border-t border-border font-sans">
+		<footer className="mt-section w-full border-t border-border pb-bottom-nav font-sans lg:pb-8">
 			{/* Gutter container — matches the header gutter on every viewport */}
 			<div className="w-full px-gutter">
 

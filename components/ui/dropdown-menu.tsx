@@ -163,7 +163,7 @@ function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<'spa
 	return (
 		<span
 			data-slot="dropdown-menu-shortcut"
-			className={cn('ml-auto font-mono text-micro uppercase tracking-label text-dim', className)}
+			className={cn('ml-auto text-small text-dim', className)}
 			{...props}
 		/>
 	);

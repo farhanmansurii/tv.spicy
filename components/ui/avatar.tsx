@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { Avatar as AvatarPrimitive } from 'radix-ui';
 
+import { DitherAvatar } from '@/components/ui/dither-avatar';
 import { cn } from '@/lib/utils';
 
 function Avatar({ className, ...props }: React.ComponentProps<typeof AvatarPrimitive.Root>) {
@@ -28,6 +29,7 @@ function AvatarImage({ className, ...props }: React.ComponentProps<typeof Avatar
 function AvatarFallback({
 	className,
 	tone = 'default',
+	children,
 	...props
 }: React.ComponentProps<typeof AvatarPrimitive.Fallback> & { tone?: 'default' | 'raised' }) {
 	return (
@@ -35,14 +37,14 @@ function AvatarFallback({
 			data-slot="avatar-fallback"
 			data-tone={tone}
 			className={cn(
-				'flex size-full items-center justify-center rounded-full',
-				tone === 'raised'
-					? 'bg-gradient-card-placeholder font-mono text-micro uppercase tracking-label text-dim'
-					: 'bg-muted',
+				'flex size-full items-center justify-center overflow-hidden rounded-full',
+				tone === 'raised' ? 'bg-brand-foreground' : 'bg-muted',
 				className
 			)}
 			{...props}
-		/>
+		>
+			{typeof children === 'string' ? <DitherAvatar seed={children} /> : children}
+		</AvatarPrimitive.Fallback>
 	);
 }
 

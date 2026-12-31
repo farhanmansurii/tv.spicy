@@ -1,0 +1,91 @@
+/* Portfolio button references. Visual finish only. --fg is #2b2b2b in the source. */
+.cta-button {
+  /* A keycap: a face a shade brighter than the page, lit from above, its
+     hairline edge darkening smoothly toward the bottom where it meets the page,
+     resting on a shadow so faint it reads as weight rather than lift.
+     The label is a soft charcoal rather than ink. */
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#fff, #fcfcfa) padding-box,
+    linear-gradient(#e8e7e4 40%, #d4d3cf) border-box;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 1px rgb(0 0 0 / 0.03),
+    0 2px 5px -2px rgb(0 0 0 / 0.05);
+  color: #474746;
+  transition:
+    color 0.15s,
+    box-shadow 0.15s,
+    transform 0.1s;
+}
+
+.cta-button:hover {
+  background:
+    linear-gradient(#fff, #fcfcfa) padding-box,
+    linear-gradient(#e0dfdb 40%, #cac9c5) border-box;
+  color: var(--fg);
+}
+
+/* Pressed, it sinks a half pixel and loses its shadow */
+.cta-button:active {
+  transform: translateY(0.5px);
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+.cta-button:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.composer-send-group {
+  /* The dark keycap: a charcoal face a step lighter at the top, a faint
+     lit rim along its upper edge, a near-black outline that's deepest at
+     the bottom, and a soft grey label rather than white */
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#363635, #2a2a29) padding-box,
+    linear-gradient(#1c1c1b 40%, #0f0f0e) border-box;
+  color: #e4e4e1;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    0 1px 1px rgb(0 0 0 / 0.1),
+    0 2px 6px -2px rgb(0 0 0 / 0.18);
+}
+
+.composer-send,
+.composer-send-more {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+/* The split: a dark groove with a lit edge beside it */
+.composer-send-more {
+  border-left: 1px solid #1a1a19;
+  box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.06);
+}
+
+.composer-send:hover,
+.composer-send-more:hover,
+.composer-send-more[aria-expanded="true"] {
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+}
+
+.composer-send:active,
+.composer-send-more:active {
+  background: rgb(0 0 0 / 0.12);
+}
+
+.composer-send:focus-visible,
+.composer-send-more:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.composer-send[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}

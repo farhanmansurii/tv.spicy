@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/card';
 /** Mirrors ProfilePageClient's shape: header card, four stats, then rows. */
 export function ProfileSkeleton() {
 	return (
-		<div className="mt-20 min-h-screen bg-background motion-reduce:[&_[data-slot=skeleton]]:animate-none">
+		<div className="min-h-screen bg-background motion-reduce:[&_[data-slot=skeleton]]:animate-none">
 			<div className="px-gutter pt-8 pb-6 md:pt-12 md:pb-8">
 				<Card className="p-4 md:p-6 lg:p-10">
 					<div className="flex flex-col items-center gap-4 md:flex-row md:items-start md:gap-6 lg:gap-8">

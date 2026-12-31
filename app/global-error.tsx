@@ -19,7 +19,7 @@ export default function GlobalError({
 			<body className="bg-background text-foreground antialiased">
 				<main className="flex min-h-svh flex-col justify-center px-gutter py-16">
 					<div className="max-w-prose">
-						<p className="font-mono text-caption uppercase tracking-label text-destructive">
+						<p className="text-small text-destructive">
 							Error
 						</p>
 

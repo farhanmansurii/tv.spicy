@@ -60,7 +60,7 @@ function ContinueWatchingSkeleton() {
 
 export default function LibraryLoading() {
 	return (
-		<div className="min-h-screen mt-20 bg-background">
+		<div className="min-h-screen bg-background">
 			{/* Header skeleton */}
 			<div className="w-full px-gutter pt-8 pb-6 md:pt-12 md:pb-8">
 				<div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">

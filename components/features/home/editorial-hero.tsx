@@ -8,7 +8,7 @@ import Container from '@/components/shared/containers/container';
 import ContinueWatchingButton from '@/components/features/watchlist/continue-watching-button';
 import { EDITORIAL_HERO_HEIGHT_CLASS } from '@/components/features/media/hero-height';
 import type { HeroCarouselProps } from '@/components/features/media/carousel/hero-carousel';
-import { EditorialHeroRail, padIndex } from '@/components/features/home/editorial-hero-rail';
+import { EditorialHeroRail } from '@/components/features/home/editorial-hero-rail';
 import { parseTitleParts } from '@/components/ui/title-display';
 import { tmdbImage } from '@/lib/tmdb-image';
 import { openingTitleCard, reelChange, useReducedMotion, type ReelController } from '@/lib/motion';
@@ -197,7 +197,7 @@ export function EditorialHero({
 				}
 			}}
 			className={cn(
-				'relative isolate flex flex-col justify-end overflow-hidden pt-24 pb-6 lg:pb-8',
+				'relative isolate flex flex-col justify-end overflow-hidden pt-24 pb-bottom-nav lg:pb-8',
 				EDITORIAL_HERO_HEIGHT_CLASS
 			)}
 		>
@@ -247,19 +247,6 @@ export function EditorialHero({
 				className="absolute inset-0 -z-20 bg-linear-to-t from-background from-26% via-background/85 via-44% to-transparent to-78% lg:bg-linear-to-r lg:from-18% lg:via-background/55 lg:via-40% lg:to-62%"
 			/>
 
-			<div
-				data-reel-ghost
-				aria-hidden="true"
-				className="pointer-events-none absolute top-18 right-4 -z-10 font-display hero-ghost text-transparent select-none sm:right-6 lg:top-auto lg:right-8 lg:bottom-37.5"
-			>
-				<span data-reel-ghost="in" className="block">
-					{padIndex(current + 1)}
-				</span>
-				<span data-reel-ghost="out" className="absolute inset-0 block">
-					{previous === null ? '' : padIndex(previous + 1)}
-				</span>
-			</div>
-
 			<Container className="relative">
 				<div
 					data-reel-copy
@@ -269,15 +256,10 @@ export function EditorialHero({
 				>
 					<p
 						data-reel-slate
-						className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-sm leading-tight tracking-label text-white/60 uppercase"
+						className="flex flex-wrap items-center gap-x-3 gap-y-2 text-small text-white/70"
 					>
-						<span>
-							<span className="text-brand">{padIndex(current + 1)}</span> /{' '}
-							{padIndex(slides.length)}
-						</span>
-						<span aria-hidden="true" className="h-px w-7 bg-current opacity-60" />
 						<span>{slide.type === 'tv' ? 'Series' : 'Movie'}</span>
-						{slide.year && <span>{slide.year}</span>}
+						{slide.year && <span className="tabular-nums">{slide.year}</span>}
 					</p>
 
 					<h1
@@ -304,9 +286,7 @@ export function EditorialHero({
 							<span className="font-display text-display-3 leading-none">
 								{slide.score.toFixed(1)}
 							</span>
-							<span className="font-mono text-sm leading-none tracking-label text-white/60 uppercase">
-								/ 10
-							</span>
+							<span className="text-small text-white/70">/ 10</span>
 						</p>
 					)}
 

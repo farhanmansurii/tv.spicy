@@ -89,7 +89,7 @@ export function TitleDisplay({
 				</span>
 			) : null}
 			{originalTitle && originalTitle !== title ? (
-				<span className="dv-title-original block mt-3 font-mono uppercase text-caption text-dim tracking-label tabular-nums">
+				<span className="dv-title-original block mt-3 text-small text-dim tabular-nums">
 					{originalTitle}
 				</span>
 			) : null}

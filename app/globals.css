@@ -15,6 +15,8 @@
 :root {
 	--header-bar-height: 4rem;
 	--header-height: calc(var(--header-bar-height) + env(safe-area-inset-top, 0px));
+	--bottom-nav-height: 3.75rem;
+	--bottom-nav-offset: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
 	--background: oklch(1 0 0);
 	--foreground: oklch(0.145 0 0);
 	--card: oklch(1 0 0);
@@ -70,7 +72,7 @@
 	--sidebar-border: oklch(0.922 0 0);
 	--sidebar-ring: oklch(0.708 0 0);
 
-	--radius: 6px;
+	--radius: 10px;
 }
 
 .dark,
@@ -250,15 +252,15 @@
 	--text-small--line-height: 1.45;
 	--text-small--letter-spacing: 0;
 	--text-caption: 0.75rem;
-	--text-caption--line-height: 1;
-	--text-caption--letter-spacing: 0.14em;
+	--text-caption--line-height: 1.3;
+	--text-caption--letter-spacing: 0;
 	--text-micro: 0.6875rem;
-	--text-micro--line-height: 1;
-	--text-micro--letter-spacing: 0.1em;
-	--tracking-label: 0.14em;
-	--tracking-caps: 0.2em;
-	--tracking-meta: 0.08em;
-	--tracking-meta-wide: 0.12em;
+	--text-micro--line-height: 1.3;
+	--text-micro--letter-spacing: 0;
+	--tracking-label: 0;
+	--tracking-caps: 0.04em;
+	--tracking-meta: 0;
+	--tracking-meta-wide: 0;
 	--shadow-glass: inset 0 1px 0 0 rgb(255 255 255 / 0.12), 0 4px 20px rgb(0 0 0 / 0.35);
 	--shadow-overlay: 0 24px 64px rgb(0 0 0 / 0.6);
 	--shadow-sidebar-outline: 0 0 0 1px var(--sidebar-border);
@@ -275,10 +277,12 @@
 	--shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.1), 0 10px 10px -5px hsl(0 0% 0% / 0.04);
 	--shadow-2xl: 0 25px 50px -12px hsl(0 0% 0% / 0.25);
 
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-entrance: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
 	--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 	--ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
 	--duration-press: 150ms;
 	--duration-ui: 200ms;
@@ -419,13 +423,13 @@
 }
 @utility text-caption {
 	font-size: 0.75rem;
-	line-height: 1;
-	letter-spacing: 0.14em;
+	line-height: 1.3;
+	letter-spacing: 0;
 }
 @utility text-micro {
 	font-size: 0.6875rem;
-	line-height: 1;
-	letter-spacing: 0.1em;
+	line-height: 1.3;
+	letter-spacing: 0;
 }
 
 @utility max-w-prose {
@@ -558,11 +562,11 @@
 }
 
 @utility tracking-label {
-	letter-spacing: 0.14em;
+	letter-spacing: 0;
 }
 
 @utility tracking-meta {
-	letter-spacing: 0.08em;
+	letter-spacing: 0;
 }
 
 @utility ease-entrance {
@@ -570,7 +574,7 @@
 }
 
 @utility pressable {
-	transition: scale var(--duration-press) ease-out;
+	transition: scale var(--duration-press) var(--ease-out);
 	&:active { scale: 0.97; }
 	@media (prefers-reduced-motion: reduce) { &:active { scale: 1; } }
 }
@@ -612,6 +616,7 @@
 @utility pt-safe-top { padding-top: env(safe-area-inset-top, 0px); }
 @utility pt-safe-header { padding-top: 6rem; }
 @utility pb-safe { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+@utility pb-bottom-nav { padding-bottom: var(--bottom-nav-offset); }
 @utility w-sheet-width { width: 85vw; }
 @utility saturate-glass { --tw-backdrop-saturate: saturate(1.8); }
 @utility sidebar-icon-wide { width: calc(var(--sidebar-width-icon) + var(--spacing) * 4); }
@@ -662,6 +667,7 @@
 
 	body {
 		@apply bg-background text-foreground;
+		caret-color: var(--brand);
 		padding-right: 0px !important;
 		margin-right: 0px !important;
 		width: 100% !important;
@@ -758,10 +764,17 @@
 
 /* Phone-sized viewports skip the large backdrop blur; a solid translucent bar is cheaper to composite while scrolling. */
 @media (max-width: 767px) {
-	[data-site-header-scrolled] {
-		background: color-mix(in srgb, var(--background) 92%, transparent) !important;
+	[data-site-header-scrolled],
+	[data-mobile-tab-bar] {
+		background: color-mix(in srgb, var(--background) 94%, transparent) !important;
 		backdrop-filter: none !important;
 		-webkit-backdrop-filter: none !important;
+	}
+}
+
+@media (min-width: 1024px) {
+	:root {
+		--bottom-nav-offset: 0px;
 	}
 }
 

@@ -43,8 +43,6 @@ function MoreDetailsContainerComponent({
 
 	if (items.length === 0) return null;
 
-	const sectionIndex = type === 'tv' ? '03' : '02';
-
 	return (
 		<section
 			ref={sectionRef}
@@ -57,21 +55,12 @@ function MoreDetailsContainerComponent({
 				ref={headRef}
 				className="flex items-end gap-3.5 pb-5 border-b border-line-strong mb-7"
 			>
-				<span
-					className="pb-1 font-mono text-caption uppercase text-brand tracking-label tabular-nums"
-					aria-hidden="true"
-				>
-					{sectionIndex}
-				</span>
 				<h2
 					id="related-title"
 					className="font-display text-display-2 uppercase tracking-normal text-text text-balance"
 				>
 					More like this
 				</h2>
-				<span className="ml-auto pb-1 text-right font-mono text-caption uppercase text-dim tracking-label tabular-nums">
-					{items.length} titles
-				</span>
 			</div>
 
 			{/* Horizontal Scroller of Editorial Poster Cards */}

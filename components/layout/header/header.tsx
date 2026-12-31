@@ -6,7 +6,6 @@ import { Wordmark } from '@/components/ui/wordmark';
 import { usePathname, useRouter } from 'next/navigation';
 import { CaretLeft } from '@phosphor-icons/react';
 import { SearchTrigger } from '@/components/features/search/search-trigger';
-import { useSidebar } from '@/components/ui/sidebar';
 import { HeaderNavigation } from './header-navigation';
 import { navigationItems } from './navigation-data';
 import { AuthButton } from '@/components/auth/auth-button';
@@ -21,8 +20,6 @@ export function Header({ className }: HeaderProps) {
 	const [scrolled, setScrolled] = React.useState(false);
 	const pathname = usePathname();
 	const router = useRouter();
-	const { toggleSidebar, openMobile, open, isMobile } = useSidebar();
-	const sidebarOpen = isMobile ? openMobile : open;
 	const isPlayerSticky = useEpisodeStore((state) => state.isPlayerSticky);
 
 	React.useEffect(() => {
@@ -122,45 +119,9 @@ export function Header({ className }: HeaderProps) {
 						variant="icon"
 						className="h-11 w-11 rounded-full text-foreground/70 can-hover:bg-foreground/[0.08] can-hover:text-foreground active:scale-97 motion-reduce:active:scale-100"
 					/>
-					<div className="hidden sm:flex items-center">
+					<div className="flex items-center">
 						<AuthButton />
 					</div>
-					<button
-						type="button"
-						onClick={toggleSidebar}
-						className="flex h-11 w-11 items-center justify-center rounded-full text-foreground/80 transition-colors can-hover:bg-foreground/10 can-hover:text-foreground active:scale-97 motion-reduce:active:scale-100 lg:hidden"
-						aria-label={sidebarOpen ? 'Close menu' : 'Open menu'}
-						aria-expanded={sidebarOpen}
-					>
-						<div className="relative flex h-5 w-5 items-center justify-center">
-							{sidebarOpen ? (
-								<svg
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									strokeWidth={2.2}
-									strokeLinecap="round"
-									className="h-5 w-5"
-								>
-									<line x1="5" y1="5" x2="19" y2="19" />
-									<line x1="19" y1="5" x2="5" y2="19" />
-								</svg>
-							) : (
-								<svg
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									strokeWidth={2}
-									strokeLinecap="round"
-									className="h-5 w-5"
-								>
-									<line x1="4" y1="7" x2="20" y2="7" />
-									<line x1="4" y1="12" x2="20" y2="12" />
-									<line x1="4" y1="17" x2="20" y2="17" />
-								</svg>
-							)}
-						</div>
-					</button>
 				</div>
 			</div>
 		</header>

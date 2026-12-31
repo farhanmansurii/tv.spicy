@@ -48,8 +48,8 @@ function SeasonSelectorComponent({
 					{orderedSeasons.map((season) => {
 						const label =
 							season.season_number === 0
-								? 'SPECIALS'
-								: `SEASON ${String(season.season_number).padStart(2, '0')}`;
+								? 'Specials'
+								: `Season ${season.season_number}`;
 						return (
 							<EditorialTabTrigger
 								key={season.season_number}
