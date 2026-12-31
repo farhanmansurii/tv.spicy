@@ -472,7 +472,7 @@ export default function SearchPage() {
 			<div
 				className={cn(
 					'sticky z-40 transition-[background-color,border-color] duration-(--duration-ui) motion-reduce:transition-none',
-					'top-0 mt-16 lg:top-16',
+					'top-(--header-height) lg:mt-(--header-height)',
 					'bg-background lg:bg-transparent',
 					scrolled && 'lg:border-b lg:border-border lg:bg-background'
 				)}

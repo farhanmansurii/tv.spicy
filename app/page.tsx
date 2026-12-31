@@ -55,7 +55,7 @@ export default async function HomePage() {
 
 	return (
 		<div className="min-h-screen bg-background text-foreground pb-20">
-			<div className="-mt-16 lg:mt-0">
+			<div className="-mt-(--header-height) lg:mt-0">
 				{heroShows ? (
 					<EditorialHero shows={heroShows as unknown as HeroCarouselProps['shows']} />
 				) : (

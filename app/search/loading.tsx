@@ -5,7 +5,7 @@ import Container from '@/components/shared/containers/container';
 export default function SearchLoading() {
 	return (
 		<div className="min-h-screen overflow-x-hidden bg-background">
-			<div className="sticky top-0 z-40 mt-16 bg-background lg:top-16 lg:bg-transparent">
+			<div className="sticky top-(--header-height) z-40 bg-background lg:top-(--header-height) lg:mt-(--header-height) lg:bg-transparent">
 				<div className="w-full px-gutter pt-2 pb-0">
 					<div className="flex h-12 items-center gap-3 rounded-sm border border-border-strong bg-card px-4">
 						<Skeleton className="size-5 shrink-0 rounded-full" />
